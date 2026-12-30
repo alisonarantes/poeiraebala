@@ -200,17 +200,6 @@ const SP = {
   player: [],
   walker: mk(EN_TOP, EN_LEG, epal('#4a2f1a', '#d9c27a', '#5a4632', '#b32d2d')),
   rifle:  mk(EN_TOP, EN_LEG, epal('#1e1e24', '#5d6a8a', '#2b2b3a', '#222222')),
-  boss:   mk(vt({0: '...HHHHHHHH...', 1: '..HHHHHHHHHH..', 2: '..hTTTTTTTTh..', 3: 'HHHHHHHHHHHHHH', 4: 'hhhhhhhhhhhhhh', 7: '...SqqSSqqS...', 9: 'BBBBBBMMBBBBBB'}), EN_LEG, epal('#111111', '#7a1c1c', '#1d1d1d', '#e8e0cc'), 2, [[9, 7, 'g'], [4, 11, 'g'], [3, 9, 'g'], [10, 9, 'g']]),
-  boss6:  mk(vt({0: '......gg......', 1: '...HHHHHHHH...', 2: '..HHHHHHHHHH..', 3: '..hhhhhhhhhh..', 4: '..............', 6: '...WDSSSSDW...', 10: '.SMBBBBBBBBBS.', 11: '.BBvBMBBBBvBB.', 12: '.BBvBBMBBBvBB.'}), EN_LEG, epal('#c9a42a', '#5a3a2a', '#2a2a30', '#c93a2e'), 2, [[7, 0, 'g']]),
-  boss11: mk(vt({0: '..............', 1: '..............', 2: '...hhhhhhhh...', 3: '.HHHHHHHHHHHH.', 4: 'hHHHHHHHHHHHHh', 7: '...SqqSSqqS...'}), EN_LEG, epal('#2a6a3a', '#7a1a2a', '#1a1a22', '#e9b44c'), 2, [[6, 11, 'W'], [7, 11, 'W'], [6, 12, 'W'], [7, 12, 'W']]),
-  boss10: mk(vt({0: '....HHHHHH....', 1: '....HHHHHH....', 2: '....hTTTTh....', 3: '..hhhhhhhhhh..', 4: '..............', 8: '....WWWWWW....'}), EN_LEG, { ...epal('#1a1a22', '#3a3a46', '#2a2a2e', '#8a8a7a'), S: '#dcdcd0', s: '#a8a89a' }, 2),
-  boss9:  mk(vt({6: '...SDMMMMDS...', 7: '...MMMMMMMM...'}), EN_LEG, epal('#1c1c22', '#3a2a2a', '#2a2a2a', '#c93a2e'), 2),
-  boss8:  mk(vt({0: '....HHHHHH....', 1: '...HHHHHHHH...', 2: '...hTTTTTTh...', 3: 'hHHHHHHHHHHHHh', 4: '.hhhhhhhhhhhh.'}), EN_LEG, epal('#c9b27a', '#2a2a36', '#3a2a22', '#8a2a2a'), 2, [[4, 11, 'g'], [3, 11, 'g'], [4, 12, 'g'], [3, 10, 'g'], [10, 10, 'g'], [11, 10, 'g'], [4, 10, 'g']]),
-  boss7:  mk(vt({0: '...HHHHHHHH...', 1: '..HHHHHHHHHH..', 2: '.HHhHHHHHHhHH.', 3: '.HHHHHHHHHHHH.', 4: '.hhHHHHHHHHhh.', 7: '..WWSSuuSSWW..', 8: '..WWWWWWWWWW..', 9: 'WWBBBBMMBBBBWW', 10: 'WBBBBBBBBBBBBW'}), EN_LEG, epal('#5a3a22', '#7a4a2a', '#2a2a2a', '#e8e8f0'), 2),
-  boss5:  mk(vt({0: '......HH......', 1: '....HHHHHH....', 2: '...HHHHHHHH...', 3: '..HHHHHHHHHH..', 4: '..HHhhhhhhHH..', 5: '..HhsSSSSshH..', 6: '..HhSDSSDShH..', 7: '..HhSSuuSShH..', 8: '..HHHHHHHHHH..', 9: 'HHBBBBMMBBBBHH', 10: 'HBBBBBBBBBBBBH', 11: 'HBBvBBBBBBvBBH', 12: 'HBBvBBBBBBvBBH', 13: 'HBBBGGggGGBBBH'}), EN_LEG, epal('#15151f', '#4a2a5a', '#1d1d26', '#c9c9d8'), 2, [[5, 6, 'g'], [8, 6, 'g']]),
-  boss4:  mk(IN_TOP, EN_LEG, ipal('#c93a2e', '#6a2a1e', '#2a1a10'), 2),
-  boss3:  mk(vt({0: '..............', 1: '....HHHHHH....', 2: '...HMMMMMMH...', 3: '..HHHHHHHHHH..', 4: '..hhhhhhhhhh..', 5: '...WSSSSSSW...', 6: '...WDSSSSDW...'}), EN_LEG, epal('#2b3a5a', '#5a5a66', '#2b2b33', '#c93a2e'), 2, [[4, 11, 'g'], [9, 11, 'g']]),
-  boss2:  mk(vt({0: '..............', 1: '....HHHHHH....', 2: '...HHHHHHHH...', 3: '..hhhhhhhhhh..', 4: '..............', 7: '..GGGSuuSGGG..', 8: '...GGGGGGGG...'}), EN_LEG, epal('#2a4a1f', '#2f5a7a', '#3a2a1d', '#e8e0cc'), 2),
   life: sprite([
     ".....oo.....",
     ".....yy.....",
@@ -805,15 +794,16 @@ const pop = (x, y, s) => texts.push({ x, y, s, life: 1 });
 
 /* ---------- Entrada ---------- */
 function startGame() { reset(1); state = 'play'; sfx(440, .12, 'square', .05, 300); }
-const ORDER = [1, 11, 2, 3, 4, 5, 6, 7, 10, 9, 8, 12];
+const ORDER = [1, 11, 2, 3, 4, 5, 6, 7, 9, 12]; // o Duelo (8) e a Cripta (10) ficaram fora
+const allCleared = () => ORDER.every(lv => cleared[lv - 1]);
 const STORY = {
   1: [['VALE DA POEIRA, 1884.', 'A GANGUE DE BIG BILL QUEIMOU', 'A MINHA FAZENDA E TOMOU', 'A CIDADE INTEIRA.'],
       ['ELE ROUBOU TODO O OURO DO', 'BANCO E ESPALHOU O TERROR.', 'NÃO TENHO MAIS NADA', 'A PERDER.'],
       ['MEU NOME É CAL.', 'VOU ATRÁS DE CADA UM DELES,', 'ATÉ QUE A LEI VOLTE AO VALE.']],
   11: [['A CIDADE ESTÁ LIVRE, MAS O', 'SALOON CONTINUA TOMADO.', 'ALI A GANGUE BEBE E DIVIDE', 'O BUTIM DO ROUBO.'],
        ['AS MOÇAS DO SALOON ESTÃO', 'PRESAS LÁ DENTRO. ELAS VÃO', 'ME AJUDAR, JOGANDO ARMAS E', 'PROVISÕES DO BALCÃO.'],
-       ['O JOGADOR, BRAÇO DIREITO DE', 'BILL, SABE ONDE ESTÁ O OURO.', 'ENTRO PELAS PORTAS VAI-E-VEM!']],
-  2: [['O JOGADOR CAIU. ENTRE AS', 'CARTAS, ACHEI UM BILHETE:', '"A CARGA SEGUE PELO RIO".'],
+       ['A JOGADORA, BRAÇO DIREITO DE', 'BILL, SABE ONDE ESTÁ O OURO.', 'ENTRO PELAS PORTAS VAI-E-VEM!']],
+  2: [['A JOGADORA CAIU. ENTRE AS', 'CARTAS, ACHEI UM BILHETE:', '"A CARGA SEGUE PELO RIO".'],
       ['O CAPATAZ COMANDA AS BALSAS', 'E AS PONTES. PARA SEGUIR', 'A CARGA, PRECISO ATRAVESSAR.']],
   3: [['O CAPATAZ CONFESSOU: O OURO', 'JÁ FOI EMBARCADO NO TREM.', 'UM SÓCIO MISTERIOSO PAGA', 'TODA A GANGUE.'],
       ['O MAQUINISTA NÃO PARA POR', 'NINGUÉM. ENTÃO EU PULO', 'NO TREM EM MOVIMENTO!']],
@@ -825,13 +815,9 @@ const STORY = {
       ['O DINAMITEIRO GUARDA A', 'ENTRADA. SE ELE ERRAR UM', 'CÁLCULO, A MINA TODA VOA.']],
   7: [['NA MINA ACHEI UM MAPA:', 'AS MONTANHAS DO NORTE.', 'LÁ, ONDE A NEVE NÃO PERDOA,', 'O CAÇADOR ME ESPERA.'],
       ['O FRIO CORTA A CARA, MAS A', 'RAIVA ME MANTÉM AQUECIDO.']],
-  10: [['NA NEVE, A TRILHA LEVA A UM', 'CEMITÉRIO ESQUECIDO.', 'DIZEM QUE OS MORTOS ANDAM', 'POR LÁ A NOITE TODA.'],
-       ['O COVEIRO GUARDA O LIVRO', 'DE CONTAS DO SÓCIO', 'MISTERIOSO. SEM ELE,', 'NÃO HÁ PROVAS.']],
-  9: [['NO LIVRO DE CONTAS HAVIA', 'UM NOME QUE EU CONHECIA...', 'MAS UM FORAGIDO LEVOU AS', 'PROVAS E FUGIU A CAVALO!'],
+  9: [['NA CABANA DO CAÇADOR HAVIA', 'O LIVRO DE CONTAS DA GANGUE.', 'MAS UM FORAGIDO O ROUBOU', 'DE MIM E FUGIU A CAVALO!'],
       ['NÃO VOU DEIXAR ELE ESCAPAR.', 'ATÉ A PONTE QUEBRADA,', 'NA POEIRA DA PERSEGUIÇÃO!']],
-  8: [['AS PROVAS APONTAM PARA O', 'XERIFE DA CIDADE!', 'ELE USAVA O DISTINTIVO PARA', 'ACOBERTAR TODOS OS CRIMES.'],
-      ['MEIO-DIA. RUA PRINCIPAL.', 'VAMOS ACERTAR AS CONTAS,', 'XERIFE.']],
-  12: [['NO BOLSO DO XERIFE ACHEI', 'UMA CARTA ASSINADA PELO', 'BARÃO: O SÓCIO MISTERIOSO', 'QUE PAGAVA A GANGUE.'],
+  12: [['NO LIVRO DE CONTAS HAVIA', 'UM NOME QUE EU CONHECIA:', 'O BARÃO, O SÓCIO MISTERIOSO', 'QUE PAGAVA A GANGUE.'],
        ['ELE FOGE COM O OURO PELA', 'GARGANTA, NO DESFILADEIRO', 'DO FIM DO VALE. É AGORA', 'OU NUNCA!'],
        ['O SOL JÁ ESTÁ BAIXO. ESTA', 'É A ÚLTIMA ESTRADA DO VALE.']],
   0: [['O BARÃO CAIU E A VERDADE', 'VEIO À TONA. O OURO VOLTOU', 'PARA O POVO DO VALE.'],
@@ -1101,7 +1087,7 @@ function drawEnd() {
   if (t >= T0) for (const l of L) {
     const hgt = l.size >= 16 ? 22 : l.size * 1.8;
     if (y > -30 && y < H + 10) {
-      if (l.spr) { const c = STAGES[l.spr - 1].spr()[bobS], w = c.width * .62, h = c.height * .62; blit(c, W / 2 - 78 - w / 2, y + hgt / 2 - h / 2, w, h); text(l.s, W / 2 - 52, y - 2, l.col, l.size, 'left'); text(l.sub, W / 2 - 52, y + 9, '#c9b08a', 5, 'left'); }
+      if (l.spr) { const c = STAGES[l.spr - 1].spr()[bobS], w = (c.lw || c.width) * .62, h = (c.lh || c.height) * .62; blit(c, W / 2 - 78 - w / 2, y + hgt / 2 - h / 2, w, h); text(l.s, W / 2 - 52, y - 2, l.col, l.size, 'left'); text(l.sub, W / 2 - 52, y + 9, '#c9b08a', 5, 'left'); }
       else text(l.s, W / 2, y, l.col, l.size, 'center', l.size >= 16 ? '#6a1a0a' : '#000');
     }
     y += l.gap + hgt;
@@ -1110,7 +1096,7 @@ function drawEnd() {
   if (t < END_T0 + 1.2) { ctx.fillStyle = 'rgba(0,0,0,' + Math.max(0, 1 - (t - END_T0) / .6) + ')'; ctx.fillRect(0, 0, W, H); }
 }
 function startStage(lv) { startCut(lv); }
-function nextStory() { const p = ORDER.indexOf(level); if (p >= 0 && p < ORDER.length - 1) startCut(ORDER[p + 1]); else if (!cheat || cleared.every(Boolean)) startCut(0); else { state = 'select'; sfx(600, .08, 'square', .05, 200); } }
+function nextStory() { const p = ORDER.indexOf(level); if (p >= 0 && p < ORDER.length - 1) startCut(ORDER[p + 1]); else if (!cheat || allCleared()) startCut(0); else { state = 'select'; sfx(600, .08, 'square', .05, 200); } }
 let cheat = false, codeBuf = [], cornerTaps = 0, cornerT = 0;
 const SECRET = ['arrowup', 'arrowup', 'arrowdown', 'arrowdown', 'arrowleft', 'arrowright', 'arrowleft', 'arrowright'];
 function codePush(k) { codeBuf.push(k); if (codeBuf.length > SECRET.length) codeBuf.shift(); if (codeBuf.join() === SECRET.join()) { codeBuf = []; openSelect(); return true; } return false; }
@@ -1132,7 +1118,7 @@ function onPress(k) {
   if (state === 'cut') { if (k === 'enter' || k === ' ') cutAdvance(); else if (k === 'escape') { state = cheat ? 'select' : 'title'; } return; }
   if (state === 'shop') { shopKey(k); return; }
   if (state === 'select' && k === 'e') { startCut(0); return; }
-  if (state === 'select') { const mv = n => { if (n >= 0 && n < 12) { selIdx = n; sfx(500, .05, 'square', .04); } }; if (['arrowleft', 'arrowright', 'a', 'd'].includes(k)) mv(selIdx ^ 1); if (['arrowup', 'w'].includes(k)) mv(selIdx - 2); if (['arrowdown', 's'].includes(k)) mv(selIdx + 2); }
+  if (state === 'select') { const mv = n => { if (n >= 0 && n < ORDER.length) { selIdx = n; sfx(500, .05, 'square', .04); } }; if (['arrowleft', 'arrowright', 'a', 'd'].includes(k)) mv(selIdx ^ 1); if (['arrowup', 'w'].includes(k)) mv(selIdx - 2); if (['arrowdown', 's'].includes(k)) mv(selIdx + 2); }
   if (state === 'pause' && k === 'backspace') { state = cheat ? 'select' : 'title'; return; }
   if ((k === 'enter' || k === ' ') && audioGate()) return;
   if (k === 'enter' || k === ' ') { if (state === 'title' || state === 'over' || state === 'clear' || state === 'select') begin(); else if (state === 'pause') state = 'play'; }
@@ -1158,8 +1144,8 @@ cv.addEventListener('pointerdown', e => {
   if (state === 'end') { endAdvance(); return; }
   if (state === 'select') {
     const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W, y = (e.clientY - r.top) / r.height * H;
-    const col = Math.floor((x - 8) / 124), row = Math.floor((y - 30) / 40), i = row * 2 + col;
-    if (col >= 0 && col < 2 && row >= 0 && row < 6 && i < 12 && y < 30 + row * 40 + 36 && (x - 8) % 124 < 116) { if (i === selIdx) startStage(ORDER[i]); else { selIdx = i; sfx(500, .05, 'square', .04); } }
+    const col = Math.floor((x - 8) / 124), row = Math.floor((y - 30) / 48), i = row * 2 + col;
+    if (col >= 0 && col < 2 && row >= 0 && i < ORDER.length && y < 30 + row * 48 + 36 && (x - 8) % 124 < 116) { if (i === selIdx) startStage(ORDER[i]); else { selIdx = i; sfx(500, .05, 'square', .04); } }
     return;
   }
   if (state === 'title') {
@@ -1921,9 +1907,9 @@ function drawWorldBase() {
     else if (yb > 0 && yb - 36 < H) { const x = Math.round(s.x); if (s.t === 'tree') drawTree(x, yb); else if (s.t === 'bush') drawBush(x, yb); else (s.t === 'cactus' ? drawCactus : drawRock)(x, yb); }
   }
 }
-function blit(c, x, y, w = c.width, h = c.height) { // sprite redimensionado, sempre suave
+function blit(c, x, y, w = c.lw || c.width, h = c.lh || c.height) { // sprite redimensionado, sempre suave
   if (ctx === loCtx) { lateText.push([ctx.getTransform(), null, false, () => blit(c, x, y, w, h)]); return; }
-  ctx.save(); ctx.imageSmoothingEnabled = true; ctx.drawImage(smooth(c), x, y, w, h); ctx.restore();
+  ctx.save(); ctx.imageSmoothingEnabled = true; ctx.drawImage(c.hd ? c : smooth(c), x, y, w, h); ctx.restore();
 }
 function put(c, x, y, flash) {
   if (c.hd) {
@@ -2964,7 +2950,6 @@ SP.rifle4 = mk(IN_TOP, EN_LEG, ipal('#2f6a8a', '#d8c9a0', '#8a6a42'));
 const SP4 = { walker: SP.walker4, rifle: SP.rifle4 };
 const SP6 = { walker: mk(EN_TOP, EN_LEG, epal('#c9a42a', '#6a6a72', '#3a3226', '#2a2a2a')), rifle: mk(EN_TOP, EN_LEG, epal('#8a5a2a', '#4a5a6a', '#2a2a30', '#222222')) };
 const SP7 = { walker: mk(EN_TOP, EN_LEG, epal('#6a4a2a', '#3a5a7a', '#2a2a38', '#e8e8f0')), rifle: mk(EN_TOP, EN_LEG, epal('#e8e8f0', '#8a3a2a', '#2a2a38', '#222222')) };
-SP.boss12 = mk(vt({0: '....WWWWWW....', 1: '....WWWWWW....', 2: '....hTTTTh....', 3: '..WWWWWWWWWW..', 4: '..hhhhhhhhhh..', 6: '...SDSSSSgS...', 9: 'MMBBBBggBBBBMM', 10: 'MMBBBBBBBBBBMM', 11: 'MMBvBBBBBBvBMM', 12: 'MMBvBBBBBBvBMM', 13: 'MMBBGGggGGBBMM'}), EN_LEG, epal('#e8e0d0', '#3a2a5a', '#1a1a22', '#8a1a2a'), 2);
 const SPS = { 4: SP4, 6: SP6, 7: SP7 };
 SP.zombie = mk(EN_TOP, EN_LEG, { ...epal('#3a3a2a', '#6a6a52', '#3a3a4a', '#6a8a6a'), S: '#8ab08a', s: '#5a7a5a', D: '#c93a2e', u: '#3a2a2a', T: '#4a4a3a', g: '#4a4a3a', G: '#2a2a22', q: '#2a2a22' }, 1, [[1, 11, '.'], [2, 13, '.'], [11, 12, '.'], [4, 14, '.'], [9, 6, 'D'], [6, 10, 'D']]);
 SP.citizen = mk(EN_TOP, EN_LEG, epal('#e8e0cc', '#3a7a4a', '#4a3a2a', '#c9a24a'), 1, [[5, 12, 'W'], [8, 12, 'W'], [6, 13, 'W'], [7, 13, 'W']]);
@@ -2979,7 +2964,7 @@ const STAGES = [
   { name: 'DUELO', boss: 'XERIFE', desc: 'Meio-dia contra o xerife', spr: () => SP.boss8 },
   { name: 'FUGA', boss: 'FORAGIDO', desc: 'Persiga o foragido a cavalo', spr: () => SP.boss9 },
   { name: 'CRIPTA', boss: 'COVEIRO', desc: 'Mortos-vivos e fantasmas', spr: () => SP.boss10 },
-  { name: 'SALOON', boss: 'JOGADOR', desc: 'Moças jogam itens do balcão', spr: () => SP.boss11 },
+  { name: 'SALOON', boss: 'JOGADORA', desc: 'Moças jogam itens do balcão', spr: () => SP.boss11 },
   { name: 'GARGANTA', boss: 'BARÃO', desc: 'Desfiladeiro ao pôr do sol', spr: () => SP.boss12 },
 ];
 function drawThumb(i, x, y) {
@@ -3070,15 +3055,14 @@ function drawSelect() {
   ctx.fillStyle = '#2e1620'; for (const [x, y, w] of [[-10, 276, 58], [70, 288, 40], [150, 282, 52], [224, 270, 44]]) { ctx.beginPath(); ctx.moveTo(x - 14, 306); ctx.lineTo(x, y); ctx.lineTo(x + w, y); ctx.lineTo(x + w + 14, 306); ctx.fill(); }
   ctx.fillStyle = '#0e0806'; ctx.fillRect(0, 306, W, 14);
   text('ESCOLHA A FASE', W / 2, 9, '#e9b44c', 10, 'center', '#5a1a0a');
-  text(cleared.filter(Boolean).length + '/12', W - 6, 22, '#fff', 6, 'right'); text('GRANA $' + banked, 8, 22, '#9be29b', 6);
-  for (let i = 0; i < 12; i++) {
-    const x = 8 + (i % 2) * 124, y = 30 + (i >> 1) * 40, sel = i === selIdx;
+  text(ORDER.filter(lv => cleared[lv - 1]).length + '/' + ORDER.length, W - 6, 22, '#fff', 6, 'right'); text('GRANA $' + banked, 8, 22, '#9be29b', 6);
+  for (let i = 0; i < ORDER.length; i++) {
+    const x = 8 + (i % 2) * 124, y = 30 + (i >> 1) * 48, sel = i === selIdx;
     const pg = ctx.createLinearGradient(0, y, 0, y + 36); pg.addColorStop(0, sel ? '#6a4628' : '#2e1f15'); pg.addColorStop(1, sel ? '#33200f' : '#170f0a'); ctx.fillStyle = pg; ctx.fillRect(x, y, 116, 36);
     ctx.fillStyle = 'rgba(255,215,150,.14)'; ctx.fillRect(x, y, 116, 1);
     if (sel) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; glow(x + 58, y + 18, 62, '255,160,60', .14 + .05 * Math.sin(time * 5)); ctx.restore(); }
     ctx.fillStyle = sel ? (Math.floor(time * 6) % 2 ? '#ffe27a' : '#e9b44c') : '#3a2a1c';
     ctx.fillRect(x - 2, y - 2, 120, 2); ctx.fillRect(x - 2, y + 36, 120, 2); ctx.fillRect(x - 2, y - 2, 2, 40); ctx.fillRect(x + 116, y - 2, 2, 40);
-    if (i >= ORDER.length) { text('???', x + 58, y + 6, '#5a4630', 10, 'center'); text('EM BREVE', x + 58, y + 22, '#5a4630', 6, 'center'); continue; }
     const id = ORDER[i] - 1, st = STAGES[id];
     ctx.save(); ctx.translate(x + 4, y + 2); ctx.scale(.5, .5); drawThumb(id, 0, 0); ctx.restore();
     text((i + 1) + '. ' + st.name, x + 42, y + 4, sel ? '#fff' : '#a89878', ((i + 1) + '. ' + st.name).length > 9 ? 6 : 7);
@@ -3086,7 +3070,7 @@ function drawSelect() {
     if (cleared[id]) { ctx.fillStyle = '#3aa34a'; ctx.fillRect(x + 100, y + 23, 12, 11); text('OK', x + 106, y + 25, '#fff', 6, 'center'); }
   }
   text('FASE ' + (selIdx + 1) + ': ' + STAGES[ORDER[selIdx] - 1].desc, W / 2, 274, '#fff', 6, 'center');
-  put(STAGES[ORDER[selIdx] - 1].spr()[Math.floor(time * 3) % 2], W - 22, 294);
+  put(STAGES[ORDER[selIdx] - 1].spr()[Math.floor(time * 3) % 2], W - 24, 289);
   put(frameOf(SP.player, time * 8), 24, 294);
   text('POEIRA & BALA  v' + VERSION, W / 2, 309, '#80684a', 6, 'center');
   text('SETAS escolhem  ENTER joga', W / 2 + 10, 292, Math.floor(time * 2) % 2 ? '#fff' : '#a89878', 6, 'center');
@@ -3219,6 +3203,15 @@ function drawPlayerArms(a) {
   }
   ctx.restore();
 }
+// chefe por cima da imagem ampliada; os tiros que saem dele continuam visíveis
+function drawBoss(img, x, y, flash) {
+  if (ctx === loCtx) { lateText.push([ctx.getTransform(), null, false, () => drawBoss(img, x, y, flash)]); return; }
+  put(img, x, y, flash);
+  enemyShotsOver(x, y, 26);
+}
+function enemyShotsOver(x, y, r) {
+  if (level !== 4) for (const b of ebullets) if (Math.abs(b.x - x) < r && Math.abs(b.y - y) < r + 8) { shape(ctx, '#ff6a2e', oval(b.x, b.y, 2.4, 2.4), .6, '#2a0a05'); shape(ctx, '#ffd08a', oval(b.x, b.y, 1.1, 1.1), 0); }
+}
 // jogador desenhado por cima da imagem ampliada; os tiros inimigos continuam visíveis sobre ele
 function drawPlayer(a, jh) {
   if (ctx === loCtx) { lateText.push([ctx.getTransform(), null, false, () => drawPlayer(a, jh)]); return; }
@@ -3226,8 +3219,254 @@ function drawPlayer(a, jh) {
   if (p.horse) put(frameOf(SP.mount, p.walk * 3), p.x, p.y - 3 - jh);
   put(frameOf(up ? SP.ride : SP.player, p.walk * 4), p.x, p.y - jh - (up ? 5 : 0));
   drawPlayerArms(a);
-  if (level !== 4) for (const b of ebullets) if (Math.abs(b.x - p.x) < 16 && Math.abs(b.y - p.y) < 30) { shape(ctx, '#ff6a2e', oval(b.x, b.y, 2.4, 2.4), .6, '#2a0a05'); shape(ctx, '#ffd08a', oval(b.x, b.y, 1.1, 1.1), 0); }
+  enemyShotsOver(p.x, p.y, 20);
 }
+
+/* ---------- Chefes: ilustração vetorial (de frente, encarando o jogador) ---------- */
+// forma: preenchimento + pontos; atalhos para polígonos
+const poly = pts => g => { g.moveTo(pts[0], pts[1]); for (let i = 2; i < pts.length; i += 2) g.lineTo(pts[i], pts[i + 1]); g.closePath(); };
+const mirror = f => { f(-1); f(1); };
+const dot = (g, col, x, y, r) => { g.fillStyle = col; g.beginPath(); g.arc(x, y, r, 0, 6.2832); g.fill(); };
+function legs(g, s, pants, boot, w = 1) {
+  mirror(k => {
+    const d = k * s * 1.2;
+    shape(g, [0, 8, 0, 20, ...pants], p => p.roundRect(k * 4.2 * w - 3, 8, 6, 10 + d, 2));
+    shape(g, [0, 16, 0, 22, ...boot], oval(k * 4.8 * w, 19 + d, 3.8, 2.8));
+  });
+}
+function torso(g, cols, w = 11, hem = 12) {
+  shape(g, [-w, -6, w, hem, ...cols], p => { p.moveTo(-w * .55, -7); p.lineTo(w * .55, -7); p.quadraticCurveTo(w, -6, w, -1); p.lineTo(w * .92, hem); p.quadraticCurveTo(0, hem + 2.5, -w * .92, hem); p.lineTo(-w, -1); p.quadraticCurveTo(-w, -6, -w * .55, -7); });
+}
+function arm(g, k, cols, hx, hy, skin, sx = 9.5) {
+  const path = p => { p.moveTo(k * sx, -3.5); p.quadraticCurveTo(k * (Math.abs(hx) + 3.5), 0, hx, hy); };
+  stroke(g, INK, 6.2, path); stroke(g, cols[1], 4.6, path); stroke(g, cols[0], 1.4, path);
+  shape(g, skin, oval(hx, hy, 2.3, 2.3), .6);
+}
+function revolver(g, x, y, ang = 1.5708, len = 8) {
+  g.save(); g.translate(x, y); g.rotate(ang);
+  shape(g, '#8b929e', p => p.roundRect(0, -1.4, len, 2.6, 1), .6); shape(g, '#b8812f', oval(1.6, 0, 2, 2), .5);
+  g.fillStyle = '#e4e8ee'; g.fillRect(2.5, -.9, len - 3, .7); g.restore();
+}
+function longGun(g, x0, y0, x1, y1, barrels = 1) {
+  const mx = x0 + (x1 - x0) * .42, my = y0 + (y1 - y0) * .42;
+  stroke(g, INK, 4.4, p => { p.moveTo(x0, y0); p.lineTo(mx, my); }); stroke(g, '#8a5226', 3, p => { p.moveTo(x0, y0); p.lineTo(mx, my); });
+  stroke(g, INK, barrels > 1 ? 4.2 : 3, p => { p.moveTo(mx, my); p.lineTo(x1, y1); }); stroke(g, '#7c8490', barrels > 1 ? 2.8 : 1.6, p => { p.moveTo(mx, my); p.lineTo(x1, y1); });
+  if (barrels > 1) stroke(g, INK, .5, p => { p.moveTo(mx, my); p.lineTo(x1, y1); });
+}
+function face(g, skin, o = {}) {
+  const y = -12;
+  shape(g, [-6, y - 6, 6, y + 6, ...skin], oval(0, y, o.rx || 5.8, 6.4), .8);
+  mirror(k => {
+    if (o.eye !== false) { g.fillStyle = '#fff'; g.beginPath(); oval(k * 2.4, y - .4, 1.3, o.lash ? 1.1 : .9)(g); g.fill(); dot(g, o.iris || INK, k * 2.3, y - .3, .75); }
+    if (o.lash) stroke(g, INK, .6, p => { p.moveTo(k * 1.1, y - 1.3); p.quadraticCurveTo(k * 2.6, y - 2.3, k * 4.2, y - 1.5); });
+    else stroke(g, o.brow || INK, 1, p => { p.moveTo(k * 4.2, y - 2.6); p.lineTo(k * 1, y - 1.6); });
+  });
+  if (o.lips) shape(g, o.lips, p => { p.moveTo(-1.8, y + 3.2); p.quadraticCurveTo(-.8, y + 2.3, 0, y + 3); p.quadraticCurveTo(.8, y + 2.3, 1.8, y + 3.2); p.quadraticCurveTo(0, y + 5, -1.8, y + 3.2); }, 0);
+  else stroke(g, 'rgba(60,20,10,.8)', .6, p => { p.moveTo(-1.6, y + 3.6); p.quadraticCurveTo(0, y + 3, 1.8, y + 3.5); });
+  stroke(g, 'rgba(90,40,20,.45)', .6, p => { p.moveTo(0, y); p.lineTo(-.5, y + 1.6); p.lineTo(.5, y + 1.7); });
+}
+function beard(g, col, len = 7) {
+  shape(g, col, p => { p.moveTo(-5.8, -11); p.quadraticCurveTo(-6.4, -5 + len * .3, -2.5, -8 + len); p.quadraticCurveTo(0, -6.5 + len, 2.5, -8 + len); p.quadraticCurveTo(6.4, -5 + len * .3, 5.8, -11); p.quadraticCurveTo(3, -7.5, 0, -8.6); p.quadraticCurveTo(-3, -7.5, -5.8, -11); }, .6);
+}
+function mustache(g, col, w = 5) { shape(g, col, p => { p.moveTo(0, -9.8); p.quadraticCurveTo(2.5, -11, w, -7.6); p.quadraticCurveTo(2.5, -8.2, 0, -8.4); p.quadraticCurveTo(-2.5, -8.2, -w, -7.6); p.quadraticCurveTo(-2.5, -11, 0, -9.8); }, .45); }
+function hat(g, cols, band, o = {}) {
+  const y = -17.2, bw = o.brim || 11, h = o.h || 7;
+  shape(g, [-bw, y - 2, bw, y + 3, ...cols], p => { p.moveTo(-bw, y - 1.6); p.quadraticCurveTo(-bw * .6, y + 1, -5.5, y - .5); p.lineTo(5.5, y - .5); p.quadraticCurveTo(bw * .6, y + 1, bw, y - 1.6); p.quadraticCurveTo(bw * .75, y + 3.4, 0, y + 2.2); p.quadraticCurveTo(-bw * .75, y + 3.4, -bw, y - 1.6); }, .8);
+  const crown = o.top ? p => p.roundRect(-5.4, y - h, 10.8, h + .4, 1) : p => { p.moveTo(-6, y); p.bezierCurveTo(-6.4, y - h * .7, -4.6, y - h - .6, -2.2, y - h); p.quadraticCurveTo(0, y - h + 1.8, 2.2, y - h); p.bezierCurveTo(4.6, y - h - .6, 6.4, y - h * .7, 6, y); p.quadraticCurveTo(0, y + 1.4, -6, y); };
+  shape(g, [-6, y - h, 6, y, ...cols], crown, .8);
+  shape(g, band, p => p.roundRect(-5.8, y - 2.6, 11.6, 2.2, .8), 0);
+}
+function star(g, x, y, r, col = '#f7cf4a') { shape(g, col, p => { for (let i = 0; i < 10; i++) { const a = -1.5708 + i * .6283, d = i % 2 ? r * .45 : r; p[i ? 'lineTo' : 'moveTo'](x + Math.cos(a) * d, y + Math.sin(a) * d); } p.closePath(); }, .5); }
+function belt(g, w, y = 7) { shape(g, '#2e1a0c', p => p.roundRect(-w, y, w * 2, 3, 1), .4); shape(g, '#f2c94c', p => p.roundRect(-2.2, y - .4, 4.4, 3.8, 1), .5); }
+const SKIN = ['#f0bd8e', '#c4855a'], SKIN2 = ['#c98e62', '#8f5a38'];
+
+const BOSS_ART = [
+  (g, s) => { // 1 BIG BILL: enorme, casaco vermelho, barba negra e corrente de ouro
+    const C = ['#a8322a', '#7a1c1c', '#4a0e10'];
+    legs(g, s, ['#3a3236', '#1c1820'], ['#3a2a20', '#140c08'], 1.25);
+    torso(g, C, 14.5, 12);
+    shape(g, ['#e8d8b0', '#b8a078'].length ? '#d8c69a' : '', poly([-5, -7, 5, -7, 2.5, 8, -2.5, 8]), .5);
+    mirror(k => shape(g, '#5a1214', poly([k * 4, -7, k * 9, -6, k * 4, 3]), .4));
+    stroke(g, '#f2c94c', 1.1, p => { p.moveTo(-6, 0); p.quadraticCurveTo(0, 7, 6, 0); });
+    belt(g, 12.6, 8);
+    mirror(k => { arm(g, k, C, k * 15, 6 + k * s, SKIN[0], 12); revolver(g, k * 15, 7 + k * s); });
+    face(g, SKIN, { rx: 6.4 }); beard(g, '#1c1416', 10); mustache(g, '#2a1e20', 6);
+    hat(g, ['#3a3238', '#17131a'], '#c93a2e', { brim: 13.5, h: 8 });
+  },
+  (g, s) => { // 2 CAPATAZ: suspensórios, bigode branco, chicote e espingarda
+    const C = ['#5a94b8', '#2f5a7a', '#1c3a52'];
+    legs(g, s, ['#6a4e34', '#3a2a1d'], ['#4a2e18', '#22140a']);
+    torso(g, C);
+    mirror(k => stroke(g, '#3a2412', 2.2, p => { p.moveTo(k * 5, -6.5); p.lineTo(k * 4, 8); }));
+    belt(g, 10, 8);
+    arm(g, -1, C, -13, 6 + s, SKIN[0]); for (const r of [5.2, 3.6, 2]) stroke(g, INK, 1.8, p => p.arc(-13, 11 + s, r, 0, 6.2832)); for (const r of [5.2, 3.6, 2]) stroke(g, '#8a5a2e', .9, p => p.arc(-13, 11 + s, r, 0, 6.2832));
+    longGun(g, 14, -5, 8, 18, 2); arm(g, 1, C, 11.5, 4, SKIN[0]);
+    face(g, SKIN, { brow: '#e8e0cc' }); mustache(g, '#f0ead8', 6.5);
+    hat(g, ['#4a7a34', '#24421a'], '#c9a24a', { brim: 12 });
+  },
+  (g, s) => { // 3 MAQUINISTA: macacão, quepe listrado, óculos e pá de carvão
+    const C = ['#8a8a96', '#5a5a66', '#34343e'];
+    legs(g, s, ['#46608c', '#243452'], ['#2a2a30', '#0e0e12']);
+    torso(g, C, 11.5);
+    shape(g, [0, 0, 0, 12, '#5a7ab0', '#2b3a5a'], poly([-6, -1, 6, -1, 8, 12, -8, 12]), .6);
+    mirror(k => { stroke(g, '#2b3a5a', 2.4, p => { p.moveTo(k * 7, -6.5); p.lineTo(k * 4.6, 0); }); dot(g, '#f2c94c', k * 4.6, .6, .9); });
+    stroke(g, INK, 3.6, p => { p.moveTo(13, -14); p.lineTo(13, 14); }); stroke(g, '#8a5a2e', 2, p => { p.moveTo(13, -14); p.lineTo(13, 14); });
+    shape(g, ['#b8bec8', '#646a74'][0], p => { p.roundRect(9, 13, 8, 8.5, [1, 1, 4, 4]); }, .7); stroke(g, INK, 1.6, p => { p.moveTo(10.5, -14); p.lineTo(15.5, -14); });
+    arm(g, 1, C, 13, 1, SKIN[0]); arm(g, -1, C, -13, 7 + s, SKIN[0]);
+    face(g, SKIN); mustache(g, '#4a2a18', 6); shape(g, '#c93a2e', poly([-4, -6.4, 4, -6.4, 0, -2.5]), .5);
+    shape(g, ['#f4efe0', '#b8c4d8'][0], p => { p.moveTo(-6.6, -16.5); p.bezierCurveTo(-8, -25, 8, -25, 6.6, -16.5); p.closePath(); }, .8);
+    for (const x of [-4, -1.3, 1.4, 4]) stroke(g, '#3a5a8a', 1.1, p => { p.moveTo(x, -17); p.lineTo(x * .8, -22); });
+    shape(g, '#1c2238', p => p.roundRect(-7, -17.6, 14, 2.4, 1), .6);
+    mirror(k => { shape(g, '#7ad8e8', oval(k * 2.8, -20, 2, 1.8), .8, '#8a6a30'); });
+  },
+  (g, s) => { // 4 LOBO CINZA: manto de pele de lobo, tranças grisalhas e arco
+    const C = ['#a8683c', '#7a4a2a', '#4a2a18'];
+    shape(g, [-16, -10, 16, 16, '#b8bcc4', '#70747e', '#45485a'], p => { p.moveTo(0, -20); p.bezierCurveTo(-14, -18, -13, -4, -17, 14); for (let x = -13; x <= 17; x += 4.3) { p.lineTo(x - 2, 11 + (x % 3)); p.lineTo(x, 15); } p.bezierCurveTo(13, -4, 14, -18, 0, -20); }, .8);
+    legs(g, s, ['#8a5a34', '#543420'], ['#a87444', '#6a4426']);
+    torso(g, C, 10);
+    for (let x = -8; x <= 8; x += 2) stroke(g, '#e8c890', .6, p => { p.moveTo(x, 11); p.lineTo(x, 14.5); });
+    stroke(g, '#e8e0cc', 1.4, p => { p.moveTo(-5.5, -6); p.quadraticCurveTo(0, 0, 5.5, -6); }); dot(g, '#3aa0b0', 0, -1.6, 1.5);
+    stroke(g, INK, 3, p => { p.moveTo(-14, -12); p.quadraticCurveTo(-22, 3, -14, 18); }); stroke(g, '#8a5a2e', 1.6, p => { p.moveTo(-14, -12); p.quadraticCurveTo(-22, 3, -14, 18); });
+    stroke(g, '#f4efe0', .5, p => { p.moveTo(-14, -12); p.lineTo(-14, 18); });
+    arm(g, -1, C, -17, 4, SKIN2[0]); arm(g, 1, C, 12, 8 + s, SKIN2[0]);
+    face(g, SKIN2); mirror(k => { stroke(g, '#2f7a9a', .9, p => { p.moveTo(k * 2.2, -9.8); p.lineTo(k * 4.8, -9); }); stroke(g, INK, 3.4, p => { p.moveTo(k * 5.6, -13); p.lineTo(k * 6.6, -1); }); stroke(g, '#c8c8d0', 2, p => { p.moveTo(k * 5.6, -13); p.lineTo(k * 6.6, -1); }); dot(g, '#c93a2e', k * 6.5, -2, 1.3); });
+    // capuz: cabeça do lobo
+    mirror(k => shape(g, '#8c909a', poly([k * 3, -22, k * 8.5, -27, k * 8, -18]), .8));
+    shape(g, [0, -25, 0, -15, '#c6cad2', '#80848e'], p => { p.moveTo(-8.6, -15.5); p.bezierCurveTo(-9, -26, 9, -26, 8.6, -15.5); p.quadraticCurveTo(4, -18, 2.4, -14.5); p.quadraticCurveTo(0, -13.2, -2.4, -14.5); p.quadraticCurveTo(-4, -18, -8.6, -15.5); }, .8);
+    mirror(k => stroke(g, '#2a2a32', 1, p => { p.moveTo(k * 5.4, -20.6); p.lineTo(k * 2, -19.2); })); dot(g, INK, 0, -15.2, 1.3);
+  },
+  (g, s) => { // 5 CORVO: capa de penas, máscara com bico e rifle
+    mirror(k => shape(g, [0, -10, k * 22, 16, '#3a3256', '#17141f', '#0c0a12'], p => { const f = s * 2.5; p.moveTo(k * 5, -7); p.quadraticCurveTo(k * 18, -12 - f, k * 23, -2 - f); p.lineTo(k * 19, -1); p.lineTo(k * 22, 6 - f * .5); p.lineTo(k * 16, 6); p.lineTo(k * 18, 14); p.lineTo(k * 11, 12); p.lineTo(k * 11, 18); p.lineTo(k * 4, 10); p.closePath(); }, .7));
+    legs(g, s, ['#2a2634', '#121018'], ['#24202c', '#0a080e']);
+    torso(g, ['#3c3650', '#221e30', '#100e18'], 9, 13);
+    for (let y = -3; y <= 9; y += 4) mirror(k => stroke(g, '#5a4e7a', .7, p => { p.moveTo(k * 7, y); p.lineTo(k * 3.5, y + 2.5); p.lineTo(k, y + 1); }));
+    longGun(g, -10, -2, 12, 14); arm(g, -1, ['#3a3450', '#201c2e'], -6, 2, '#5a4a40'); arm(g, 1, ['#3a3450', '#201c2e'], 7, 10, '#5a4a40');
+    face(g, ['#d8b49a', '#8a6a58'], { eye: false });
+    hat(g, ['#2e2a3c', '#0e0c14'], '#5a2a7a', { brim: 14.5, h: 7.5 });
+    shape(g, '#14111c', p => { p.moveTo(-6, -15); p.quadraticCurveTo(0, -17.5, 6, -15); p.quadraticCurveTo(5, -9, 0, -8.5); p.quadraticCurveTo(-5, -9, -6, -15); }, .8);
+    shape(g, [-3, -12, 3, -2, '#e8c060', '#9a6a20'], p => { p.moveTo(-2.6, -11.6); p.quadraticCurveTo(0, -13.4, 2.6, -11.6); p.quadraticCurveTo(1.6, -5, 0, -2.8); p.quadraticCurveTo(-1.6, -5, -2.6, -11.6); }, .7);
+    mirror(k => { dot(g, '#ff3a2a', k * 3.2, -13.2, 1.3); dot(g, '#ffd0a0', k * 3.5, -13.6, .45); });
+  },
+  (g, s, f) => { // 6 DINAMITEIRO: capacete de minerador, bananas no peito e pavio aceso
+    const C = ['#9a7048', '#6a4a30', '#40281a'];
+    legs(g, s, ['#4a4a52', '#22222a'], ['#5a3a20', '#24140a']);
+    torso(g, C, 11.5);
+    stroke(g, '#2e1a0c', 2.4, p => { p.moveTo(-9, -6); p.lineTo(9, 8); });
+    for (let i = 0; i < 4; i++) { g.save(); g.translate(-6 + i * 4, -3 + i * 2.8); g.rotate(-.75); shape(g, ['#e8443a', '#a81c16'][0], p => p.roundRect(-1.4, -4, 2.8, 8, 1), .5); g.fillStyle = '#f4e0b0'; g.fillRect(-1.4, -1, 2.8, 1); g.restore(); }
+    belt(g, 10.4, 8);
+    arm(g, -1, C, -13, 6 + s, SKIN[0]); arm(g, 1, C, 15, -6, SKIN[0]);
+    g.save(); g.translate(15, -10); g.rotate(.25); shape(g, '#d8342a', p => p.roundRect(-2, -7, 4, 11, 1.5), .7); g.fillStyle = '#f4e0b0'; g.fillRect(-2, -2.5, 4, 1.4); g.restore();
+    stroke(g, '#3a2a1a', .8, p => { p.moveTo(16.5, -17); p.quadraticCurveTo(18, -21, 16.5, -23); }); star(g, 16.5, -23, f % 2 ? 4 : 3, '#ffd23a'); dot(g, '#fff6c0', 16.5, -23, 1.2);
+    face(g, SKIN); beard(g, '#c9702a', 8); mustache(g, '#a85a20', 5.5);
+    dot(g, 'rgba(40,30,30,.35)', 4, -10.5, 1.8);
+    shape(g, [-7, -23, 7, -16, '#ffd84a', '#b8861c'], p => { p.moveTo(-7.4, -16); p.bezierCurveTo(-7.4, -26.5, 7.4, -26.5, 7.4, -16); p.closePath(); }, .8);
+    shape(g, '#8a6414', p => p.roundRect(-8.4, -17.4, 16.8, 2.2, 1), .6); shape(g, '#5a5a64', oval(0, -21, 2.8, 2.8), .6); dot(g, '#fff8c8', 0, -21, 1.9);
+  },
+  (g, s) => { // 7 CAÇADOR: parca de pele, gorro, barba com neve e rifle longo
+    const C = ['#a86a40', '#7a4a2a', '#4e2c18'], fur = '#e9e4da';
+    legs(g, s, ['#4a4440', '#24201e'], ['#8a6a44', '#4a3420'], 1.1);
+    torso(g, C, 13, 13);
+    const tuft = (x, y, n, dx, r) => { for (let i = 0; i < n; i++) shape(g, fur, oval(x + i * dx, y + (i % 2) * .7, r, r), .5); for (let i = 0; i < n; i++) dot(g, fur, x + i * dx, y + (i % 2) * .7, r); };
+    tuft(-10, 12.5, 9, 2.5, 1.9); stroke(g, '#3a2010', 1, p => { p.moveTo(0, -4); p.lineTo(0, 11); });
+    mirror(k => arm(g, k, C, k < 0 ? -9 : 11, k < 0 ? 8 : -1, '#6a4a34', 11));
+    longGun(g, -15, 14, 17, -12);
+    tuft(-10, -5, 9, 2.5, 2.2);
+    face(g, ['#eab090', '#b87858']); beard(g, '#eef0f6', 9); mustache(g, '#d8dce8', 6);
+    shape(g, [-8, -25, 8, -17, '#8a5a34', '#4a2c18'], p => { p.moveTo(-8, -16.5); p.bezierCurveTo(-9, -27, 9, -27, 8, -16.5); p.closePath(); }, .8);
+    tuft(-7, -16.8, 7, 2.33, 1.7);
+    mirror(k => shape(g, '#6a4226', p => p.roundRect(k * 8 - 2, -17, 4, 8.5, 2), .7));
+  },
+  (g, s) => { // 8 XERIFE: colete, estrela, bigode grisalho e dois revólveres
+    const C = ['#e8e0cc', '#b8ac94', '#80745e'];
+    legs(g, s, ['#5a4432', '#2e2018'], ['#3a2014', '#160a06']);
+    shape(g, [-14, 0, 14, 18, '#3a3a4a', '#181820'], poly([-10, -5, -15 - s, 18, -5, 14, 0, 8, 5, 14, 15 - s, 18, 10, -5]), .8);
+    torso(g, C, 10.5);
+    mirror(k => shape(g, [0, -6, 0, 12, '#3c3c4c', '#1c1c26'], poly([k * 3, -7, k * 10.5, -5, k * 9.8, 12, k * 2, 11, k * 1.5, 2]), .6));
+    shape(g, '#8a2a2a', poly([-1.6, -6, 1.6, -6, 2.4, 4, 0, 6, -2.4, 4]), .4);
+    belt(g, 10, 8.5); star(g, -6.2, -1, 3.6);
+    mirror(k => { arm(g, k, C, k * 14, 6 + k * s, SKIN[0]); revolver(g, k * 14, 7 + k * s, 1.5708 - k * .1, 9); });
+    face(g, SKIN, { brow: '#8a8a90' }); mustache(g, '#b8b8c0', 6.8);
+    hat(g, ['#e6d29a', '#9a8048'], '#3a2412', { brim: 13, h: 8.5 }); star(g, 0, -20, 2);
+  },
+  (g, s) => { // 9 FORAGIDO: lenço no rosto, cicatriz, casaco rasgado e saco de dinheiro
+    const C = ['#6a4a44', '#3a2a2a', '#1e1414'];
+    legs(g, s, ['#3c3c44', '#1c1c22'], ['#4a3020', '#1e1008']);
+    shape(g, [-13, 0, 13, 17, '#4a3434', '#1e1414'], poly([-10, -5, -14, 17, -10, 13, -7, 18 + s, -3, 10, 3, 10, 7, 18 - s, 10, 13, 14, 17, 10, -5]), .8);
+    torso(g, C, 10.5);
+    for (let y = -2; y < 8; y += 3) stroke(g, '#c9b89a', 1.1, p => { p.moveTo(-3.5, y); p.lineTo(3.5, y); });
+    belt(g, 9.5, 8);
+    arm(g, -1, C, -13, 5, SKIN[0]);
+    shape(g, [-18, 6, -8, 18, '#c9a870', '#80603a'], p => { p.moveTo(-14.5, 6); p.bezierCurveTo(-23, 10, -21, 20, -13, 19.5); p.bezierCurveTo(-6, 20, -6, 10, -12, 6); p.closePath(); }, .8);
+    stroke(g, '#2a6a2a', 1.1, p => { p.moveTo(-11.5, 11); p.bezierCurveTo(-17, 9, -17, 13.5, -13.5, 13.5); p.bezierCurveTo(-10, 13.5, -10, 18, -15.5, 16); p.moveTo(-13.5, 9); p.lineTo(-13.5, 18); });
+    arm(g, 1, C, 14, 3 + s, SKIN[0]); revolver(g, 14, 4 + s, 1.3, 10);
+    face(g, SKIN);
+    shape(g, [0, -11, 0, -3, '#e2493a', '#8a1c16'], p => { p.moveTo(-6, -11.2); p.quadraticCurveTo(0, -9.4, 6, -11.2); p.quadraticCurveTo(5, -6, 0, -2.6); p.quadraticCurveTo(-5, -6, -6, -11.2); }, .7);
+    stroke(g, '#8a3020', .7, p => { p.moveTo(3, -16); p.lineTo(4.6, -11.4); });
+    hat(g, ['#3e3a3e', '#141216'], '#6a4a22', { brim: 12.5, h: 6.5 });
+  },
+  (g, s, f) => { // 10 COVEIRO: pálido, cartola alta, casacão, pá e lanterna
+    const C = ['#4a4a5a', '#2a2a36', '#121218'];
+    legs(g, s, ['#2a2a2e', '#101014'], ['#1c1c20', '#050508']);
+    shape(g, [-13, 0, 13, 19, '#30303e', '#101016'], poly([-9, -5, -13 - s, 19, -3, 16, 0, 9, 3, 16, 13 - s, 19, 9, -5]), .8);
+    torso(g, C, 9.5);
+    for (let y = -2; y < 8; y += 3.4) dot(g, '#c8ccd4', 0, y, .8);
+    stroke(g, INK, 3.6, p => { p.moveTo(14, -16); p.lineTo(14, 12); }); stroke(g, '#7a5028', 2, p => { p.moveTo(14, -16); p.lineTo(14, 12); });
+    shape(g, [9, 11, 19, 21, '#d0d6e0', '#6a707a'], p => { p.moveTo(9.5, 12); p.lineTo(18.5, 12); p.quadraticCurveTo(18, 20, 14, 23); p.quadraticCurveTo(10, 20, 9.5, 12); }, .7);
+    arm(g, 1, C, 14, 0, '#c8d0b8'); arm(g, -1, C, -14, 3 + s, '#c8d0b8');
+    stroke(g, INK, 1, p => p.arc(-14, 8 + s, 2.6, 3.14, 6.2832));
+    shape(g, '#2a2a30', p => p.roundRect(-17.5, 8 + s, 7, 9, 1.5), .7); shape(g, f % 2 ? '#ffe27a' : '#ffc04a', p => p.roundRect(-16, 9.8 + s, 4, 5.4, 1), 0);
+    face(g, ['#e4e4d4', '#a0a89a'], { iris: '#8a1c1c', rx: 5 });
+    mirror(k => { stroke(g, 'rgba(60,50,70,.6)', .8, p => { p.moveTo(k * 1.4, -11); p.lineTo(k * 3.6, -10.8); }); shape(g, '#8a8a92', poly([k * 5, -15, k * 7.4, -6, k * 4.6, -8]), .5); });
+    hat(g, ['#3a3a46', '#0e0e14'], '#5a2a3a', { brim: 10.5, h: 12, top: true });
+  },
+  (g, s) => { // 11 JOGADORA: cabelos ruivos, chapéu com pluma, casaco vinho, cartas e pistola
+    const C = ['#a82a48', '#741a34', '#430c1e'], hair = [-10, -18, 10, 4, '#d8702e', '#8a3414'];
+    shape(g, hair, p => { p.moveTo(0, -21); p.bezierCurveTo(-10, -21, -9.5, -12, -9, -7); p.bezierCurveTo(-13 - s, -2, -8, 0, -11 - s, 4); p.quadraticCurveTo(-5, 4.5, -4, -2); p.lineTo(4, -2); p.quadraticCurveTo(5, 4.5, 11 - s, 4); p.bezierCurveTo(8, 0, 13 - s, -2, 9, -7); p.bezierCurveTo(9.5, -12, 10, -21, 0, -21); }, .8);
+    legs(g, s, ['#2e2a34', '#141018'], ['#4a2018', '#1e0a06'], .85);
+    shape(g, [-12, 2, 12, 18, '#8a2040', '#3a0a1a'], p => { p.moveTo(-6.5, 3); p.quadraticCurveTo(-9, 10, -13.5 - s, 18); p.quadraticCurveTo(-7, 17, -3, 18); p.quadraticCurveTo(-1, 11, 0, 8); p.quadraticCurveTo(1, 11, 3, 18); p.quadraticCurveTo(7, 17, 13.5 - s, 18); p.quadraticCurveTo(9, 10, 6.5, 3); p.closePath(); }, .8);
+    mirror(k => stroke(g, '#e8b84a', .8, p => { p.moveTo(k * 2.6, 17); p.quadraticCurveTo(k * 1, 11, k * .6, 8.5); }));
+    shape(g, [-8, -7, 8, 8, ...C], p => { p.moveTo(-5.5, -7); p.lineTo(5.5, -7); p.quadraticCurveTo(10, -6, 9, -2); p.quadraticCurveTo(5.5, 2, 6.8, 8); p.lineTo(-6.8, 8); p.quadraticCurveTo(-5.5, 2, -9, -2); p.quadraticCurveTo(-10, -6, -5.5, -7); }, .8);
+    shape(g, '#1e1a24', poly([-3.6, -6, 3.6, -6, 2.6, 7, -2.6, 7]), .4);
+    for (let y = -2; y < 6; y += 2.6) stroke(g, '#e8b84a', .6, p => { p.moveTo(-2.2, y); p.lineTo(2.2, y + 1.6); p.moveTo(2.2, y); p.lineTo(-2.2, y + 1.6); });
+    belt(g, 6.8, 6.6);
+    shape(g, '#f4efe0', poly([-4.2, -7.4, 0, -5, 4.2, -7.4, 3, -3.8, 0, -4.6, -3, -3.8]), .4); dot(g, '#3ac0a0', 0, -4.4, 1.3);
+    // leque de cartas
+    for (let i = 0; i < 4; i++) { g.save(); g.translate(-13.5, 5 + s * .6); g.rotate(-.75 + i * .42); shape(g, '#fdf8ec', p => p.roundRect(-2.4, -10, 4.8, 8, .8), .55); dot(g, i % 2 ? '#1c1410' : '#d0202a', 0, -7, 1.1); g.restore(); }
+    arm(g, -1, C, -13.5, 5 + s * .6, SKIN[0], 8);
+    arm(g, 1, C, 13, 3 - s * .6, SKIN[0], 8); revolver(g, 13, 4 - s * .6, 1.35, 6.5);
+    face(g, ['#f6c9a4', '#d29070'], { lash: true, lips: '#c0203a', iris: '#2a6a4a', rx: 5.3 });
+    shape(g, hair, p => { p.moveTo(-5.8, -10); p.quadraticCurveTo(-7, -19, 1, -19.4); p.quadraticCurveTo(7, -19, 6, -11); p.quadraticCurveTo(4, -16, 1.5, -16.4); p.quadraticCurveTo(-1, -13.5, -5.8, -10); }, .5);
+    mirror(k => dot(g, '#f7cf4a', k * 5.8, -8, 1.1));
+    // chapéu pequeno inclinado, com pluma
+    g.save(); g.translate(-1.5, -20); g.rotate(-.16);
+    shape(g, [0, -10, 12, 2, '#40d0b0', '#146a5a'], p => { p.moveTo(3, -1); p.bezierCurveTo(4, -10, 12, -11, 14 + s, -5); p.bezierCurveTo(10, -7, 9, -3, 5, 0); }, .6);
+    shape(g, ['#3a2a3a', '#1c121e'][0], oval(0, 1, 9, 2.6), .8); shape(g, [-5, -7, 5, 1, '#4a3048', '#1e1220'], p => p.roundRect(-4.8, -6, 9.6, 7, [3.5, 3.5, 1, 1]), .7);
+    shape(g, '#c0203a', p => p.roundRect(-4.8, -1.8, 9.6, 2, .6), 0); dot(g, '#f7cf4a', 3, -.8, 1);
+    g.restore();
+  },
+  (g, s) => { // 12 BARÃO: terno branco, cartola, monóculo, charuto e bengala de ouro
+    const C = ['#fdfaf0', '#dcd4c0', '#a89c84'];
+    legs(g, s, ['#e4ddc8', '#a89c84'], ['#3a2014', '#160a06']);
+    torso(g, C, 12, 14);
+    shape(g, [0, -5, 0, 10, '#8a2a3a', '#4a0e1c'], poly([-5, -6, 5, -6, 4, 10, -4, 10]), .5);
+    mirror(k => shape(g, '#eee8d8', poly([k * 2.5, -7, k * 8.5, -6, k * 3, 6]), .5));
+    shape(g, '#f7cf4a', poly([-2, -6, 2, -6, 1, -3.6, 2.4, 3, 0, 5, -2.4, 3, -1, -3.6]), .4);
+    stroke(g, '#f2c94c', .9, p => { p.moveTo(-4, 4); p.quadraticCurveTo(0, 9, 4, 4); });
+    stroke(g, INK, 3, p => { p.moveTo(14, 4); p.lineTo(15, 21); }); stroke(g, '#3a2418', 1.6, p => { p.moveTo(14, 4); p.lineTo(15, 21); }); shape(g, '#f7cf4a', oval(14, 3, 2.6, 2.6), .7);
+    arm(g, 1, C, 14, 5, SKIN[0], 10.5); arm(g, -1, C, -13, 4 + s, SKIN[0], 10.5); revolver(g, -13, 5 + s);
+    face(g, ['#f2c0a0', '#c08066']);
+    stroke(g, INK, 1.3, p => { p.moveTo(0, -9.4); p.bezierCurveTo(-3, -7.6, -6, -8.6, -7.4, -11.4); p.moveTo(0, -9.4); p.bezierCurveTo(3, -7.6, 6, -8.6, 7.4, -11.4); });
+    shape(g, '#5a5a62', poly([-1.4, -6.8, 1.4, -6.8, 0, -3.6]), .4);
+    stroke(g, '#f2c94c', .8, p => { p.arc(2.5, -12.3, 2.2, 0, 6.2832); }); stroke(g, '#f2c94c', .4, p => { p.moveTo(4.4, -11); p.quadraticCurveTo(7, -7, 6, -3); });
+    stroke(g, INK, 2.4, p => { p.moveTo(-1.5, -8.4); p.lineTo(-7, -6.4); }); stroke(g, '#8a5a30', 1.3, p => { p.moveTo(-1.5, -8.4); p.lineTo(-7, -6.4); }); dot(g, '#ff8a3a', -7.3, -6.3, 1); dot(g, 'rgba(230,230,235,.6)', -9, -9 - s, 1.6);
+    hat(g, ['#ffffff', '#c8c0ac'], '#8a2a3a', { brim: 11.5, h: 11, top: true });
+  },
+];
+// cada chefe é desenhado na primeira vez em que aparece (4 quadros)
+BOSS_ART.forEach((paint, i) => {
+  let frames = null;
+  Object.defineProperty(SP, i ? 'boss' + (i + 1) : 'boss', { get: () => frames || (frames = [0, 1, 2, 3].map(f => art(50, 56, g => { g.translate(0, 2); paint(g, Math.sin(f * 1.5708), f); }))) });
+});
 
 /* ---------- Efeitos visuais (só leem o estado do jogo; não mudam a jogabilidade) ---------- */
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -3486,36 +3725,9 @@ function draw() {
     for (let i = 0; i < h.n; i++) { const cx = h.x - h.dir * i * CS; if (cx > -24 && cx < W + 24) drawCow(cx, h.y, h.dir, h.t * 1.3 + i * .37); }
   }
   if (boss) {
-    const fr = [SP.boss, SP.boss2, SP.boss3, SP.boss4, SP.boss5, SP.boss6, SP.boss7, SP.boss8, SP.boss9, SP.boss10, SP.boss11, SP.boss12][level - 1][Math.floor(boss.t * 5) % 2];
-    put(fr, boss.x, boss.y, boss.flash > 0);
-    ctx.fillStyle = '#f2c94c'; const bx = Math.round(boss.x), by = Math.round(boss.y);
-    ctx.fillRect(bx - 1, by - 3, 2, 6); ctx.fillRect(bx - 3, by - 1, 6, 2);
-    if (level === 6) {
-      ctx.fillStyle = '#c93a2e'; for (let i = 0; i < 3; i++) ctx.fillRect(bx + 12 + i * 3, by - 2, 2, 9); ctx.fillStyle = '#ffe27a'; ctx.fillRect(bx + 13, by - 4, 1, 2);
-      ctx.fillStyle = '#c93a2e'; ctx.fillRect(bx - 8, by - 1, 16, 2); ctx.fillStyle = '#e8c24a'; ctx.fillRect(bx - 4, by - 18, 8, 3); ctx.fillStyle = '#fff6b0'; ctx.fillRect(bx - 1, by - 17, 2, 2);
-    }
-    if (level === 10) {
-      ctx.fillStyle = '#1a1a22'; ctx.fillRect(bx - 8, by - 31, 16, 13); ctx.fillRect(bx - 13, by - 19, 26, 3); ctx.fillStyle = '#4a4a5a'; ctx.fillRect(bx - 8, by - 24, 16, 2);
-      ctx.fillStyle = '#6a4a22'; ctx.fillRect(bx + 17, by - 14, 2, 30); ctx.fillStyle = '#9aa0a8'; ctx.fillRect(bx + 14, by + 14, 8, 8); ctx.fillStyle = '#c8ccd4'; ctx.fillRect(bx + 14, by + 14, 8, 2);
-      ctx.fillStyle = '#ffb04a'; ctx.fillRect(bx - 20, by + 2, 4, 5); ctx.fillStyle = '#ffe27a'; ctx.fillRect(bx - 19, by + 3, 2, 3);
-    }
-    if (level === 8) {
-      ctx.fillStyle = '#6a4a22'; ctx.fillRect(bx - 18, by + 2, 7, 8); ctx.fillStyle = '#9a7a3a'; ctx.fillRect(bx - 17, by, 5, 2); text('$', bx - 14, by + 3, '#ffe27a', 6, 'center');
-      ctx.fillStyle = '#3a2a1a'; ctx.fillRect(bx - 8, by - 19, 16, 4); ctx.fillStyle = '#c9b27a'; ctx.fillRect(bx - 13, by - 16, 26, 2);
-    }
-    if (boss.warn > 0 && Math.floor(time * 20) % 2) text('!', bx, by - 40, '#ff4a3a', 16, 'center');
-    if (level === 7) {
-      ctx.fillStyle = '#e8e8f0'; ctx.fillRect(bx - 15, by - 6, 6, 9); ctx.fillRect(bx + 9, by - 6, 6, 9);
-      ctx.fillStyle = '#5a3a22'; ctx.fillRect(bx - 8, by - 19, 16, 5); ctx.fillStyle = '#8a6a44'; ctx.fillRect(bx - 8, by - 19, 16, 1);
-    }
-    if (level === 5) {
-      ctx.fillStyle = '#15151f'; ctx.fillRect(bx - 17, by - 6, 7, 14); ctx.fillRect(bx + 10, by - 6, 7, 14); ctx.fillRect(bx - 20, by - 2, 4, 10); ctx.fillRect(bx + 16, by - 2, 4, 10);
-      ctx.fillStyle = '#4a2a5a'; ctx.fillRect(bx - 17, by - 6, 7, 2); ctx.fillRect(bx + 10, by - 6, 7, 2);
-    }
-    if (level === 4) {
-      for (let i = -3; i <= 3; i++) { const k = 3 - Math.abs(i); ctx.fillStyle = i % 2 ? '#f4efe0' : '#c93a2e'; ctx.fillRect(bx + i * 4 - 1, by - 27 - k, 3, 11 + k); ctx.fillStyle = '#14100e'; ctx.fillRect(bx + i * 4, by - 27 - k, 1, 2); }
-      ctx.fillStyle = '#2f6a8a'; ctx.fillRect(bx - 13, by - 17, 26, 2);
-    }
+    const fr = [SP.boss, SP.boss2, SP.boss3, SP.boss4, SP.boss5, SP.boss6, SP.boss7, SP.boss8, SP.boss9, SP.boss10, SP.boss11, SP.boss12][level - 1];
+    drawBoss(frameOf(fr, boss.t * 6), boss.x, boss.y, boss.flash > 0);
+    if (boss.warn > 0 && Math.floor(time * 20) % 2) text('!', Math.round(boss.x), Math.round(boss.y) - 42, '#ff4a3a', 16, 'center');
   }
   for (const b of bombs) {
     const bx = Math.round(b.x), by = Math.round(b.y);
@@ -3587,7 +3799,7 @@ function draw() {
   }
   if (state === 'clear') {
     ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.fillRect(0, 0, W, H);
-    text(cleared.every(Boolean) ? 'VOCÊ ZEROU O JOGO!' : 'FASE ' + (ORDER.indexOf(level) + 1) + ' COMPLETA!', W / 2, 104, '#e9b44c', 12, 'center');
+    text(allCleared() ? 'VOCÊ ZEROU O JOGO!' : 'FASE ' + (ORDER.indexOf(level) + 1) + ' COMPLETA!', W / 2, 104, '#e9b44c', 12, 'center');
     text(['A cidade está livre', 'O rio está livre', 'O trem foi parado', 'As fogueiras se apagaram', 'O corvo caiu', 'A mina foi salva', 'A neve descansa', 'A lei voltou à cidade', 'O foragido foi capturado', 'O coveiro descansa', 'O saloon está limpo', 'O barão caiu'][level - 1], W / 2, 132, '#fff', 8, 'center');
     text('GRANA $' + score, W / 2, 156, '#fff', 8, 'center');
     text('RECORDE $' + hi, W / 2, 172, '#e9b44c', 8, 'center');
