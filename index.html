@@ -695,7 +695,7 @@ const pop = (x, y, s) => texts.push({ x, y, s, life: 1 });
 
 /* ---------- Entrada ---------- */
 function startGame() { reset(1); state = 'play'; sfx(440, .12, 'square', .05, 300); }
-const ORDER = [1, 11, 2, 3, 4, 5, 6, 7, 9, 12]; // o Duelo (8) e a Cripta (10) ficaram fora
+const ORDER = [1, 11, 2, 3, 4, 10, 6, 7, 9, 12]; // o Cânion (5) e o Duelo (8) ficaram fora
 const allCleared = () => ORDER.every(lv => cleared[lv - 1]);
 const STORY = {
   1: [['VALE DA POEIRA, 1884.', 'A GANGUE DE BIG BILL QUEIMOU', 'A MINHA FAZENDA E TOMOU', 'A CIDADE INTEIRA.'],
@@ -718,6 +718,8 @@ const STORY = {
       ['O FRIO CORTA A CARA, MAS A', 'RAIVA ME MANTÉM AQUECIDO.']],
   9: [['NA CABANA DO CAÇADOR HAVIA', 'O LIVRO DE CONTAS DA GANGUE.', 'MAS UM FORAGIDO O ROUBOU', 'DE MIM E FUGIU A CAVALO!'],
       ['NÃO VOU DEIXAR ELE ESCAPAR.', 'ATÉ A PONTE QUEBRADA,', 'NA POEIRA DA PERSEGUIÇÃO!']],
+  10: [['NA ALDEIA ENCONTREI UMA', 'PISTA: A CARGA FOI ESCONDIDA', 'NO VELHO CEMITÉRIO,', 'DENTRO DE UMA CRIPTA.'],
+       ['DIZEM QUE OS MORTOS NÃO', 'DESCANSAM ALI. O COVEIRO', 'CUIDA PARA QUE NINGUÉM', 'SAIA VIVO. VAMOS.']],
   12: [['NO LIVRO DE CONTAS HAVIA', 'UM NOME QUE EU CONHECIA:', 'O BARÃO, O SÓCIO MISTERIOSO', 'QUE PAGAVA A GANGUE.'],
        ['ELE FOGE COM O OURO PELA', 'GARGANTA, NO DESFILADEIRO', 'DO FIM DO VALE. É AGORA', 'OU NUNCA!'],
        ['O SOL JÁ ESTÁ BAIXO. ESTA', 'É A ÚLTIMA ESTRADA DO VALE.']],
