@@ -2596,16 +2596,19 @@ function buildWorld9() {
   scenery = []; events = []; evi = 0; rivers = []; puddles = []; fires = []; obst = [];
   chief = { x: W / 2, y: 62, t: 0, fire: 2.5, flash: 0 };
   for (let wy = 30; wy < LEVEL - 160; wy += 28 + R() * 40) {
-    const left = R() < .5, x = left ? 6 + R() * 40 : 210 + R() * 40, r = R();
-    scenery.push({ t: r < .35 ? 'tree' : r < .6 ? 'bush' : r < .8 ? 'cactus' : 'rock', wy, x });
+    const left = R() < .5, x = left ? 4 + R() * 18 : 234 + R() * 18, r = R(); // enfeite longe da pista, sem pedras, para não se confundir com obstáculo
+    scenery.push({ t: r < .4 ? 'tree' : r < .7 ? 'bush' : 'cactus', wy, x });
   }
   for (let wy = 380; wy < LEVEL - 420; wy += 150 + R() * 90) {
+    // os obstáculos vão de cerca a cerca, para não dar para escapar pelos cantos
     if (R() < .5) {
-      const gx = 76 + R() * 104, gw = 50;
-      obst.push({ kind: 'log', x0: 64, x1: gx - gw / 2, wy, hh: 5 }); obst.push({ kind: 'log', x0: gx + gw / 2, x1: 192, wy, hh: 5 });
+      const gx = 64 + R() * 128, gw = 50;
+      obst.push({ kind: 'log', x0: 34, x1: gx - gw / 2, wy, hh: 5 }); obst.push({ kind: 'log', x0: gx + gw / 2, x1: 222, wy, hh: 5 });
     } else {
+      const rock = (x, y) => obst.push({ kind: 'rock', x0: x - 8, x1: x + 8, wy: y, hh: 7, x });
+      for (const x of [40, 216]) rock(x + (R() - .5) * 6, wy + (R() - .5) * 44); // uma em cada canto
       const n = 3 + Math.floor(R() * 2);
-      for (let i = 0; i < n; i++) { const x = 80 + R() * 96; obst.push({ kind: 'rock', x0: x - 8, x1: x + 8, wy: wy + (R() - .5) * 44, hh: 7, x }); }
+      for (let i = 0; i < n; i++) rock(68 + R() * 120, wy + (R() - .5) * 44);
     }
   }
   for (let sc = 160; sc < LEVEL - 450;) {
