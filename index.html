@@ -1124,14 +1124,33 @@ function onPress(k) {
   if (k === 'enter' || k === ' ') { if (state === 'title' || state === 'over' || state === 'clear' || state === 'select') begin(); else if (state === 'pause') state = 'play'; }
   if (k === 'p' || k === 'escape') { if (state === 'play') state = 'pause'; else if (state === 'pause') state = 'play'; }
   if (k === 'm') muted = !muted;
+  if (k === 'c' && (state === 'title' || state === 'pause')) toggleControls();
 }
+/* Teclado: o jogador escolhe quais teclas movem (WASD ou setas); o outro conjunto mira */
+let moveArrows = false;
+try { moveArrows = localStorage.getItem('poeira-bala-move') === 'setas'; } catch (e) {}
+const SWAP = { w: 'arrowup', a: 'arrowleft', s: 'arrowdown', d: 'arrowright' };
+for (const k in SWAP) SWAP[SWAP[k]] = k;
+const gameKey = k => (moveArrows && SWAP[k]) || k; // como o jogo lê a tecla; os menus usam a tecla física
+function showControls() {
+  const kb = a => a.map(t => `<kbd>${t}</kbd>`).join('');
+  const [move, l, r, up, down] = moveArrows ? [['↑', '←', '↓', '→'], 'A', 'D', 'W', 'S'] : [['W', 'A', 'S', 'D'], '←', '→', '↑', '↓'];
+  document.getElementById('hint').innerHTML = [`${kb(move)} mover`, `${kb([l])} atira para a esquerda`, `${kb([r])} atira para a direita`,
+    `${kb([up])} ${kb([down])} ou nada: frente`, `${kb(['C'])} trocar controles`, `${kb(['P'])} pausa · ${kb(['M'])} som`].map(t => `<span>${t}</span>`).join('');
+}
+function toggleControls() {
+  moveArrows = !moveArrows; for (const k in keys) keys[k] = false;
+  try { localStorage.setItem('poeira-bala-move', moveArrows ? 'setas' : 'wasd'); } catch (e) {}
+  showControls(); fit(); sfx(600, .08, 'square', .05, 200);
+}
+const controlsLabel = () => moveArrows ? 'SETAS movem  A/D miram' : 'WASD move  SETAS miram';
 addEventListener('keydown', e => {
-  const k = e.key.toLowerCase();
+  const k = e.key.toLowerCase(), g = gameKey(k);
   if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(k)) e.preventDefault();
-  if (!keys[k]) onPress(k);
-  keys[k] = true;
+  if (!keys[g]) onPress(k);
+  keys[g] = true;
 });
-addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
+addEventListener('keyup', e => { keys[gameKey(e.key.toLowerCase())] = false; });
 addEventListener('blur', () => { for (const k in keys) keys[k] = false; if (state === 'play') state = 'pause'; });
 let heard = false;
 function audioGate() { if (state === 'title' && !heard) { heard = true; unlockAudio(); return true; } return false; }
@@ -3474,7 +3493,6 @@ function lid(g, type, col, band) { // chapéus e afins (a cabeça fica em y = -1
   else if (type === 'bowler') { shape(g, cols[1], oval(0, -17, 8, 2), .8); shape(g, [0, -25, 0, -17, ...cols], p => { p.moveTo(-6, -17); p.bezierCurveTo(-6.5, -26, 6.5, -26, 6, -17); p.closePath(); }, .8); shape(g, band, p => p.roundRect(-5.9, -19, 11.8, 1.9, .6), 0); }
   else if (type === 'top') hat(g, cols, band, { brim: 9, h: 10, top: true });
   else if (type === 'cap') { shape(g, [0, -23, 0, -16, ...cols], p => { p.moveTo(-6.4, -15.8); p.bezierCurveTo(-7.5, -24, 7.5, -24, 6.4, -15.8); p.closePath(); }, .8); shape(g, cols[1], p => p.roundRect(-7, -17, 14, 2.6, 1.3), .7); dot(g, band, 0, -19.5, 1.2); }
-  else if (type === 'bandana') { shape(g, [0, -21, 0, -15, ...cols], p => { p.moveTo(-6.2, -14.5); p.bezierCurveTo(-7, -22.5, 7, -22.5, 6.2, -14.5); p.quadraticCurveTo(0, -17.5, -6.2, -14.5); }, .8); shape(g, col, poly([5.5, -15.5, 11, -14, 8.5, -11.5]), .6); for (const [x, y] of [[-3, -18.5], [1, -19.5], [3.5, -17.5]]) dot(g, band, x, y, .6); }
   else if (type === 'helmet') { shape(g, [-6, -23, 6, -16, '#ffd84a', '#a87c18'], p => { p.moveTo(-6.6, -16); p.bezierCurveTo(-6.6, -25, 6.6, -25, 6.6, -16); p.closePath(); }, .8); shape(g, '#7a5a12', p => p.roundRect(-7.4, -17.2, 14.8, 1.9, .9), .6); shape(g, '#55555e', oval(0, -20.6, 2.2, 2.2), .5); dot(g, '#fff8c8', 0, -20.6, 1.4); }
   else if (type === 'fur') { shape(g, [-7, -24, 7, -16, ...cols], p => { p.moveTo(-7.4, -15.5); p.bezierCurveTo(-8.5, -26, 8.5, -26, 7.4, -15.5); p.closePath(); }, .8); for (let i = 0; i < 6; i++) dot(g, band, -6 + i * 2.4, -16.4 + (i % 2) * .5, 1.6); mirror(k => shape(g, col, p => p.roundRect(k * 6.6 - 1.7, -16, 3.4, 6.5, 1.7), .6)); }
   else if (type === 'headband') { shape(g, col, p => { p.moveTo(-6, -13); p.bezierCurveTo(-7.5, -22, 7.5, -22, 6, -13); p.quadraticCurveTo(3, -17.5, 0, -18); p.quadraticCurveTo(-3, -17.5, -6, -13); }, .7); shape(g, band, p => p.roundRect(-6, -17.4, 12, 2, .8), .4); }
@@ -3543,7 +3561,7 @@ const CREWS = {
     w: [
       { skin: P, coat: '#e8e0cc', legs: '#2a2430', deco: 'vest', c2: '#7a1a2a', lid: 'bowler', lidC: '#1e1a20', stache: '#2a1a10', gun: 'revolver' },
       { skin: '#e8a890', coat: '#8a7a5a', legs: '#4a3a2a', deco: 'straps', c2: '#3a2010', lid: 'cap', lidC: '#6a5a3a', beard: '#6a4a2a', gun: 'bottle', w: 1.3 },
-      { skin: D, coat: '#3a3a44', legs: '#22222a', deco: 'apron', c2: '#d8d0bc', lid: 'bandana', lidC: '#2f6a8a', band: '#f4efe0', gun: 'knife', w: 1.35 },
+      { skin: D, coat: '#3a3a44', legs: '#22222a', deco: 'apron', c2: '#d8d0bc', lid: 'stetson', lidC: '#4a3a2a', mask: '#2f6a8a', gun: 'knife', w: 1.35 },
       { skin: P, coat: '#2f7a6a', legs: '#3a1a2a', deco: 'vest', c2: '#1e3a34', lid: 'top', lidC: '#2a1a2a', hair: '#d8a03a', fem: 1, gun: 'twin', w: .85 },
     ],
     r: [
@@ -3553,10 +3571,10 @@ const CREWS = {
   },
   2: { // rio: balseiros e lenhadores
     w: [
-      { skin: T, coat: '#d8d4c4', legs: '#2c4478', deco: 'stripes', c2: '#2f5a9a', lid: 'bandana', lidC: '#c93a2e', band: '#f4efe0', gun: 'knife', thin: 1, w: .85 },
+      { skin: T, coat: '#d8d4c4', legs: '#2c4478', deco: 'stripes', c2: '#2f5a9a', lid: 'straw', lidC: '#d8b45a', mask: '#c93a2e', gun: 'knife', thin: 1, w: .85 },
       { skin: P, coat: '#b83a2a', legs: '#4a3a2a', deco: 'straps', c2: '#2a1a10', lid: 'cap', lidC: '#2a4a6a', beard: '#5a3418', long: 1, gun: 'axe', w: 1.3 },
       { skin: D, coat: '#5a7a4a', legs: '#6a4e34', deco: 'vest', c2: '#6a4a2a', lid: 'straw', lidC: '#d8b45a', gun: 'revolver' },
-      { skin: P, coat: '#c8902a', legs: '#34343e', deco: 'bandolier', c2: '#4a2a14', lid: 'bandana', lidC: '#2a6a5a', band: '#e8d8a0', hair: '#8a3414', fem: 1, gun: 'twin' },
+      { skin: P, coat: '#c8902a', legs: '#34343e', deco: 'bandolier', c2: '#4a2a14', lid: 'stetson', lidC: '#6a4a2a', band: '#2a6a5a', hair: '#8a3414', fem: 1, gun: 'twin' },
     ],
     r: [
       { skin: P, coat: '#d8a82a', legs: '#2a2a30', deco: 'coat', c2: '#8a6a1a', lid: 'hood', lidC: '#c8981a', beard: '#8a8a90', gun: 'rifle' },
@@ -3591,7 +3609,7 @@ const CREWS = {
     w: [
       { skin: P, coat: '#4a3a6a', legs: '#22222c', deco: 'coat', c2: '#1e1a2a', lid: 'hood', lidC: '#3a2e56', gun: 'knife', thin: 1 },
       { skin: T, coat: '#3a5a6a', legs: '#26262e', cape: '#24303c', deco: 'bandolier', c2: '#14181e', lid: 'stetson', lidC: '#1c2430', band: '#7a4aa0', mask: '#14141c', gun: 'twin' },
-      { skin: D, coat: '#5a2a3a', legs: '#2a2230', deco: 'vest', c2: '#24101a', lid: 'bandana', lidC: '#2a1a34', band: '#a07ac0', beard: '#1a1418', gun: 'axe', w: 1.3 },
+      { skin: D, coat: '#5a2a3a', legs: '#2a2230', deco: 'vest', c2: '#24101a', lid: 'stetson', lidC: '#2a1a34', band: '#a07ac0', beard: '#1a1418', gun: 'axe', w: 1.3 },
       { skin: P, coat: '#2a2a3a', legs: '#1e1e28', cape: '#4a1e5a', deco: 'vest', c2: '#4a1e5a', lid: 'stetson', lidC: '#14101c', hair: '#c8c8d8', fem: 1, feather: '#2a2040', gun: 'revolver' },
     ],
     r: [
@@ -3627,7 +3645,7 @@ const CREWS = {
     w: [
       { skin: P, coat: '#2a5a9a', legs: '#c8a860', deco: 'vest', c2: '#1c3a6a', lid: 'stetson', lidC: '#c9a45a', mask: '#f2c94c', gun: 'twin' },
       { skin: D, coat: '#8a7a3a', legs: '#4a3a2a', deco: 'poncho', c2: '#3a6a4a', lid: 'straw', lidC: '#c0a050', beard: '#1a1010', gun: 'knife', w: 1.2 },
-      { skin: T, coat: '#e8e0cc', legs: '#5a2a2a', deco: 'bandolier', c2: '#4a2a14', lid: 'bandana', lidC: '#2a2a30', band: '#c93a2e', hair: '#1c100c', fem: 1, gun: 'revolver' },
+      { skin: T, coat: '#e8e0cc', legs: '#5a2a2a', deco: 'bandolier', c2: '#4a2a14', lid: 'stetson', lidC: '#2a2a30', band: '#c93a2e', mask: '#c93a2e', hair: '#1c100c', fem: 1, gun: 'revolver' },
       { skin: P, coat: '#5a3a5a', legs: '#2a2a34', deco: 'coat', c2: '#2a1a2a', lid: 'top', lidC: '#2a2228', patch: 1, gun: 'axe', thin: 1 },
     ],
     r: TOWN.r,
@@ -3978,7 +3996,7 @@ function draw() {
   if (blastT > 0 && state === 'play') { ctx.fillStyle = 'rgba(255,240,200,' + Math.min(.8, blastT * 1.8) + ')'; ctx.fillRect(0, 0, W, H); }
   if (slowT > 0 && state === 'play') { ctx.fillStyle = 'rgba(233,162,60,.10)'; ctx.fillRect(0, 0, W, H); blit(SP.bottle, 6, 30); ctx.fillStyle = '#140c10'; ctx.fillRect(22, 36, 42, 5); ctx.fillStyle = '#e9a23c'; ctx.fillRect(23, 37, Math.round(40 * Math.min(1, slowT / 6)), 3); }
   if (state === 'shop') drawShop();
-  if (state === 'pause') { ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(0, 0, W, H); text('PAUSA', W / 2, 140, '#e9b44c', 16, 'center'); text('P ou ENTER continua', W / 2, 170, '#fff', 8, 'center'); text('BACKSPACE: sair da fase', W / 2, 190, '#d9c9a0', 6, 'center'); }
+  if (state === 'pause') { ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(0, 0, W, H); text('PAUSA', W / 2, 140, '#e9b44c', 16, 'center'); text('P ou ENTER continua', W / 2, 170, '#fff', 8, 'center'); text('BACKSPACE: sair da fase', W / 2, 190, '#d9c9a0', 6, 'center'); if (!matchMedia('(pointer: coarse)').matches) text('C: ' + controlsLabel(), W / 2, 204, '#d9c9a0', 6, 'center'); }
   if (state === 'over') {
     ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.fillRect(0, 0, W, H);
     text('VOCÊ CAIU', W / 2, 110, '#e25a3a', 14, 'center');
@@ -4123,7 +4141,7 @@ function drawTitle() {
   text('desenvolvido por Alison Arantes', W / 2, 114, '#f6e7b8', 6, 'center', '#1e0a10');
   if (Math.floor(time * 2) % 2 === 0) text(heard ? 'ENTER para começar' : (matchMedia('(pointer: coarse)').matches ? 'TOQUE para ligar o som' : 'ENTER para ligar o som'), W / 2, 247, '#fff', 8, 'center');
   text('RECORDE $' + hi, W / 2, 261, '#ffd070', 7, 'center');
-  text(padOn ? 'ANALÓGICO move  LB/RB ou X/Y miram  A confirma' : matchMedia('(pointer: coarse)').matches ? 'JOYSTICK move  BOTÕES miram' : 'WASD move  SETAS miram', W / 2, 286, '#d9c9a0', 6, 'center');
+  text(padOn ? 'ANALÓGICO move  LB/RB ou X/Y miram  A confirma' : matchMedia('(pointer: coarse)').matches ? 'JOYSTICK move  BOTÕES miram' : controlsLabel() + '  (C troca)', W / 2, 286, '#d9c9a0', 6, 'center');
   text('o tiro é automático', W / 2, 296, '#d9c9a0', 6, 'center');
   text('v' + VERSION, W - 5, 309, '#80684a', 6, 'right');
   if (padOn) text('CONTROLE CONECTADO', W / 2, 6, '#9be29b', 6, 'center');
@@ -4143,6 +4161,7 @@ addEventListener('resize', fit); fit();
 document.addEventListener('visibilitychange', () => { if (document.hidden && state === 'play') state = 'pause'; });
 if (document.fonts && document.fonts.load) { document.fonts.load('700 12px "Barlow Condensed"'); document.fonts.load('600 12px "Barlow Condensed"'); document.fonts.load('24px Rye').then(fit); }
 
+showControls(); fit();
 reset();
 let last = performance.now();
 function frame(now) {
