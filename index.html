@@ -1030,7 +1030,6 @@ function onPress(k) {
   if (state === 'select' && k === 'e') { startCut(0); return; }
   if (state === 'select') { const mv = n => { if (n >= 0 && n < ORDER.length) { selIdx = n; sfx(500, .05, 'square', .04); } }; if (['arrowleft', 'arrowright', 'a', 'd'].includes(k)) mv(selIdx ^ 1); if (['arrowup', 'w'].includes(k)) mv(selIdx - 2); if (['arrowdown', 's'].includes(k)) mv(selIdx + 2); }
   if (state === 'pause' && k === 'backspace') { state = cheat ? 'select' : 'title'; return; }
-  if ((k === 'enter' || k === ' ') && audioGate()) return;
   if (k === 'enter' || k === ' ') { if (state === 'title' || state === 'over' || state === 'clear' || state === 'select') begin(); else if (state === 'pause') state = 'play'; }
   if (k === 'p' || k === 'escape') { if (state === 'play') state = 'pause'; else if (state === 'pause') state = 'play'; }
   if (k === 'm') muted = !muted;
@@ -1062,11 +1061,9 @@ addEventListener('keydown', e => {
 });
 addEventListener('keyup', e => { keys[gameKey(e.key.toLowerCase())] = false; });
 addEventListener('blur', () => { for (const k in keys) keys[k] = false; if (state === 'play') state = 'pause'; });
-let heard = false;
-function audioGate() { if (state === 'title' && !heard) { heard = true; unlockAudio(); return true; } return false; }
 function unlockAudio() { try { if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume(); } catch (e) {} }
-for (const ev of ['pointerdown', 'keydown', 'touchstart']) addEventListener(ev, () => { heard = true; unlockAudio(); });
-function tapStart() { if (audioGate()) return; if (state === 'cut') { cutAdvance(); return; } if (state === 'end') { endAdvance(); return; } if (state === 'title' || state === 'over' || state === 'clear') begin(); else if (state === 'pause') state = 'play'; }
+for (const ev of ['pointerdown', 'keydown', 'touchstart']) addEventListener(ev, () => unlockAudio()); // o navegador só libera o som depois de um gesto
+function tapStart() { if (state === 'cut') { cutAdvance(); return; } if (state === 'end') { endAdvance(); return; } if (state === 'title' || state === 'over' || state === 'clear') begin(); else if (state === 'pause') state = 'play'; }
 cv.addEventListener('pointerdown', e => {
   if (state === 'shop') { shopTap(e); return; }
   if (state === 'cut') { cutAdvance(); return; }
@@ -1079,7 +1076,7 @@ cv.addEventListener('pointerdown', e => {
   }
   if (state === 'title') {
     const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W, y = (e.clientY - r.top) / r.height * H;
-    if (touchUI && y > 278) { if (!audioGate()) toggleJoy(); return; }
+    if (touchUI && y > 278) { toggleJoy(); return; }
     if (x < 44 && y < 44) { const now = performance.now(); cornerTaps = now - cornerT < 1500 ? cornerTaps + 1 : 1; cornerT = now; if (cornerTaps >= 5) { cornerTaps = 0; openSelect(); } return; }
   }
   if (state === 'pause' && touchUI) {
@@ -4209,7 +4206,7 @@ function drawTitle() {
   logo('& BALA', 58, 36, '#ff9a5a', '#c02a22');
   text('Uma singela homenagem ao jogo Gun.Smoke', W / 2, 102, '#ffd890', 6, 'center', '#1e0a10');
   text('desenvolvido por Alison Arantes', W / 2, 114, '#f6e7b8', 6, 'center', '#1e0a10');
-  if (Math.floor(time * 2) % 2 === 0) text(heard ? (touchUI ? 'TOQUE para começar' : 'ENTER para começar') : (matchMedia('(pointer: coarse)').matches ? 'TOQUE para ligar o som' : 'ENTER para ligar o som'), W / 2, 247, '#fff', 8, 'center');
+  if (Math.floor(time * 2) % 2 === 0) text(touchUI ? 'TOQUE para começar' : 'ENTER para começar', W / 2, 247, '#fff', 8, 'center');
   text('RECORDE $' + hi, W / 2, 261, '#ffd070', 7, 'center');
   text(padOn ? 'ANALÓGICO move  LB/RB ou X/Y miram  A confirma' : touchUI ? joyLabel() : controlsLabel() + '  (C troca)', W / 2, 286, '#d9c9a0', 6, 'center');
   text(touchUI && !padOn ? 'toque aqui para trocar o lado' : 'o tiro é automático', W / 2, 296, '#d9c9a0', 6, 'center');
