@@ -2599,16 +2599,17 @@ function buildWorld9() {
     const left = R() < .5, x = left ? 4 + R() * 18 : 234 + R() * 18, r = R(); // enfeite longe da pista, sem pedras, para não se confundir com obstáculo
     scenery.push({ t: r < .4 ? 'tree' : r < .7 ? 'bush' : 'cactus', wy, x });
   }
-  for (let wy = 380; wy < LEVEL - 420; wy += 150 + R() * 90) {
+  for (let wy = 380; wy < LEVEL - 420; wy += 210 + R() * 110) {
     // os obstáculos vão de cerca a cerca, para não dar para escapar pelos cantos
     if (R() < .5) {
-      const gx = 64 + R() * 128, gw = 50;
+      const gx = 64 + R() * 128, gw = 64;
       obst.push({ kind: 'log', x0: 34, x1: gx - gw / 2, wy, hh: 5 }); obst.push({ kind: 'log', x0: gx + gw / 2, x1: 222, wy, hh: 5 });
     } else {
       const rock = (x, y) => obst.push({ kind: 'rock', x0: x - 8, x1: x + 8, wy: y, hh: 7, x });
-      for (const x of [40, 216]) rock(x + (R() - .5) * 6, wy + (R() - .5) * 44); // uma em cada canto
-      const n = 3 + Math.floor(R() * 2);
-      for (let i = 0; i < n; i++) rock(68 + R() * 120, wy + (R() - .5) * 44);
+      // quase em linha, para um pulo só passar por todas
+      for (const x of [40, 216]) rock(x + (R() - .5) * 6, wy + (R() - .5) * 12); // uma em cada canto
+      const n = 2 + Math.floor(R() * 2);
+      for (let i = 0; i < n; i++) rock(68 + R() * 120, wy + (R() - .5) * 12);
     }
   }
   for (let sc = 160; sc < LEVEL - 450;) {
