@@ -1306,6 +1306,12 @@ function dropItem(x, y) {
   if (kind === 'w' + (p.weapon === 'rev' ? '' : p.weapon)) kind = 'star';
   items.push({ kind, x, y });
 }
+function chiefHit() { // a cada 10 tiros o fugitivo solta algo: dinheiro e item, alternando
+  chief.hits = (chief.hits || 0) + 1;
+  if (chief.hits % 10) return;
+  if (chief.hits % 20) items.push({ kind: 'star', x: chief.x, y: chief.y + 16 }); else dropItem(chief.x, chief.y + 16);
+  pop(chief.x, chief.y - 24, 'DEIXOU CAIR!'); sfx(520, .14, 'square', .05, 300);
+}
 function spawnBoss() {
   const bhp = Math.round([55, 65, 42, 62, 48, 48, 58, 90, 38, 45, 55, 98][level - 1]);
   boss = { x: W / 2, y: 26, hp: bhp, max: bhp, t: 0, fire: 1.2, n: 0, state: 'in', flash: 0, nextSummon: bhp * .75 };
@@ -1616,7 +1622,7 @@ function update(dt) {
 
   // acertos: tiros do jogador
   for (const b of bullets) {
-    if (chief && !b.dead && hitS(b, chief.x, chief.y, 12, 14)) { b.dead = true; chief.flash = .04; for (let i = 0; i < 3; i++) parts.push({ x: b.x, y: b.y, vx: rnd(-40, 40), vy: rnd(-40, 10), life: .3, max: .3, col: '#fff', sz: 1 }); sfx(900, .04, 'square', .02); }
+    if (chief && !b.dead && hitS(b, chief.x, chief.y, 12, 14)) { b.dead = true; chief.flash = .04; chiefHit(); for (let i = 0; i < 3; i++) parts.push({ x: b.x, y: b.y, vx: rnd(-40, 40), vy: rnd(-40, 10), life: .3, max: .3, col: '#fff', sz: 1 }); sfx(900, .04, 'square', .02); }
     for (const e of enemies) if (!e.dead && !b.dead && e.y > 0 && !(e.rise > 0) && !(b.seen && b.seen.has(e)) && hitS(b, e.x, e.y, 7, 9)) {
       if (b.pierce) b.seen.add(e); else b.dead = true; e.hp--; e.flash = .08; sfx(300, .04, 'square', .03);
       if (e.hp <= 0) killEnemy(e);
