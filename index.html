@@ -1592,14 +1592,15 @@ function update(dt) {
     else if (dx && dy) { dx *= .707; dy *= .707; }
     const slow = rivers.length && puddleAt(p.x, p.y + 7) ? .55 : 1;
     const spd = (72 + 14 * p.boots) * (p.horse ? 1.28 : 1) * slow;
-    let nx = Math.max(XMIN, Math.min(XMAX, p.x + dx * spd * dt)), ny = Math.max(34, Math.min(H - 14, p.y + dy * spd * dt));
-    if (rivers.length) { if (waterBlock(nx, p.y)) nx = p.x; if (waterBlock(nx, ny)) ny = p.y; }
-    p.x = nx; p.y = ny;
-    if (level === 5 || level === 6 || level === 9 || level === 12) { const bb = xBounds(p.y); p.x = Math.max(bb[0], Math.min(bb[1], p.x)); }
+    // o cenário rolou: primeiro empurra quem foi alcançado por um vão, depois move (senão o andar de lado trava)
     if (rivers.length) {
       const wr = waterBlock(p.x, p.y);
       if (wr) { p.y = riverY(wr)[1] + 2.01; if (p.y > H - 14) { p.y = H - 14; hurt('crush'); } }
     }
+    let nx = Math.max(XMIN, Math.min(XMAX, p.x + dx * spd * dt)), ny = Math.max(34, Math.min(H - 14, p.y + dy * spd * dt));
+    if (rivers.length) { if (waterBlock(nx, p.y)) nx = p.x; if (waterBlock(nx, ny)) ny = p.y; }
+    p.x = nx; p.y = ny;
+    if (level === 5 || level === 6 || level === 9 || level === 12) { const bb = xBounds(p.y); p.x = Math.max(bb[0], Math.min(bb[1], p.x)); }
     p.walk += (dx || dy ? 9 : 0) * dt;
     p.cd -= dt;
     if (p.weapon === 'gat') { p.gatT = (p.gatT ?? 8) - dt; if (p.gatT <= 0) { p.weapon = 'rev'; pop(p.x, p.y - 14, 'GATLING ACABOU'); } }
@@ -2411,25 +2412,27 @@ function buildWorld5() {
   if (level === 12) addHerds(R, 500, LEVEL - 400, 520);
   events.sort((a, b) => a.at - b.at);
 }
+// morcego ilustrado: asas de membrana com dedos, em quatro poses de batida
+let batFrames = null;
+function paintBat(g, f) {
+  const up = [-7, -2, 4, -1][f]; // altura da ponta da asa em cada pose
+  mirror(k => {
+    shape(g, [k * 3, -4, k * 18, 6, '#7a56a8', '#4a3270', '#2e1d4a'], p => {
+      p.moveTo(k * 3, -3); p.quadraticCurveTo(k * 9, up - 6, k * 18, up);
+      p.quadraticCurveTo(k * 14, up * .4 + 2, k * 13.5, up * .4 + 6); p.quadraticCurveTo(k * 10.5, 2.5, k * 8.5, up * .2 + 7); p.quadraticCurveTo(k * 6, 3.5, k * 3, 5); p.closePath();
+    }, .8);
+    for (const [x, y] of [[13.5, up * .4 + 6], [8.5, up * .2 + 7]]) stroke(g, '#1c1030', .6, p => { p.moveTo(k * 3.5, -2.5); p.quadraticCurveTo(k * 9, up * .4 - 2, k * x, y); });
+    stroke(g, '#a888d0', .8, p => { p.moveTo(k * 3.5, -3.4); p.quadraticCurveTo(k * 9, up - 6.4, k * 17, up - .4); });
+    shape(g, '#4a3270', poly([k * 1.6, -7, k * 6, -13, k * 5.4, -4.5]), .7);
+    dot(g, '#c87a9a', k * 4.4, -8.6, .9);
+  });
+  shape(g, [0, -8, 0, 8, '#6a4a92', '#35224f'], oval(0, 2, 4.4, 5.8), .8); // corpo
+  shape(g, [0, -9, 0, 1, '#7a58a6', '#4a3270'], oval(0, -3.4, 5.2, 4.6), .8); // cabeça
+  mirror(k => { dot(g, '#ffd23a', k * 2.1, -4.2, 1.35); dot(g, '#c92a1e', k * 2.1, -4.1, .6); shape(g, '#fff', poly([k * .6, -1.3, k * 2.2, -1.3, k * 1.4, 1.2]), .3); });
+}
 function drawBat(e) {
-  const x = Math.round(e.x), y = Math.round(e.y), f = Math.floor(e.t * 10) % 2, fl = e.flash > 0;
-  const c = fl ? '#fff' : '#4a3468', c2 = fl ? '#fff' : '#2a1d40', c3 = fl ? '#fff' : '#6a4a8a', ol = fl ? '#fff' : '#120a1c';
-  const wy = y - 4 + f * 3;
-  for (const d of [-1, 1]) {
-    const X = (a, b, w, h) => ctx.fillRect(d < 0 ? x - a - w : x + a, b, w, h);
-    ctx.fillStyle = ol; X(3, wy - 1, 10, 9); X(12, wy + 1 + f * 2, 4, 6);
-    ctx.fillStyle = c2; X(3, wy, 9, 7); X(12, wy + 2 + f * 2, 3, 4);
-    ctx.fillStyle = c; X(3, wy, 8, 5); X(4, wy + 5, 3, 2); X(8, wy + 5, 2, 2);
-    ctx.fillStyle = c3; X(3, wy, 9, 1); X(11, wy - 1 + f, 2, 3);
-    ctx.fillStyle = ol; X(6, wy + 1, 1, 6); X(9, wy + 1, 1, 5);
-  }
-  ctx.fillStyle = ol; ctx.fillRect(x - 4, y - 8, 8, 14);
-  ctx.fillStyle = c; ctx.fillRect(x - 3, y - 4, 6, 9); ctx.fillStyle = c3; ctx.fillRect(x - 2, y - 3, 4, 3);
-  ctx.fillStyle = c; ctx.fillRect(x - 3, y - 7, 6, 4); ctx.fillStyle = ol; ctx.fillRect(x - 4, y - 9, 2, 3); ctx.fillRect(x + 2, y - 9, 2, 3);
-  ctx.fillStyle = c3; ctx.fillRect(x - 3, y - 8, 1, 2); ctx.fillRect(x + 2, y - 8, 1, 2);
-  ctx.fillStyle = fl ? '#fff' : '#ff3a3a'; ctx.fillRect(x - 2, y - 5, 1, 2); ctx.fillRect(x + 1, y - 5, 1, 2);
-  ctx.fillStyle = '#fff'; ctx.fillRect(x - 2, y - 2, 1, 2); ctx.fillRect(x + 1, y - 2, 1, 2);
-  ctx.fillStyle = ol; ctx.fillRect(x - 2, y + 5, 1, 2); ctx.fillRect(x + 1, y + 5, 1, 2);
+  if (!batFrames) batFrames = [0, 1, 2, 3].map(f => art(40, 30, g => paintBat(g, f)));
+  put(frameOf(batFrames, e.t * 14), e.x, e.y - 2, e.flash > 0);
 }
 function drawTorch(x, y, t) {
   ctx.fillStyle = '#2a1a0e'; ctx.fillRect(x - 1, y - 8, 2, 9); ctx.fillStyle = '#5a3a1e'; ctx.fillRect(x - 2, y - 9, 4, 2);
