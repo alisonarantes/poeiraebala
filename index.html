@@ -1169,12 +1169,28 @@ cv.addEventListener('pointerdown', e => {
   }
   if (state === 'title') {
     const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W, y = (e.clientY - r.top) / r.height * H;
+    if (touchUI && y > 278) { if (!audioGate()) toggleJoy(); return; }
     if (x < 44 && y < 44) { const now = performance.now(); cornerTaps = now - cornerT < 1500 ? cornerTaps + 1 : 1; cornerT = now; if (cornerTaps >= 5) { cornerTaps = 0; openSelect(); } return; }
+  }
+  if (state === 'pause' && touchUI) {
+    const r = cv.getBoundingClientRect(), y = (e.clientY - r.top) / r.height * H;
+    if (y > 196 && y < 228) { toggleJoy(); return; }
   }
   tapStart();
 });
 
 /* Controles de toque: joystick (mover) e botões de mira */
+const touchUI = matchMedia('(pointer: coarse)').matches;
+let joyRight = false;
+try { joyRight = localStorage.getItem('poeira-bala-joy') === 'direita'; } catch (e) {}
+const placeJoy = () => { document.getElementById('pad').style.flexDirection = joyRight ? 'row-reverse' : 'row'; };
+const joyLabel = () => 'JOYSTICK NA ' + (joyRight ? 'DIREITA' : 'ESQUERDA');
+function toggleJoy() {
+  joyRight = !joyRight; placeJoy();
+  try { localStorage.setItem('poeira-bala-joy', joyRight ? 'direita' : 'esquerda'); } catch (e) {}
+  sfx(600, .08, 'square', .05, 200);
+}
+placeJoy();
 const joy = { on: false, x: 0, y: 0 };
 /* Controle (gamepad) */
 let padOn = false, padJoy = false; const padHeld = new Set();
@@ -3996,7 +4012,7 @@ function draw() {
   if (blastT > 0 && state === 'play') { ctx.fillStyle = 'rgba(255,240,200,' + Math.min(.8, blastT * 1.8) + ')'; ctx.fillRect(0, 0, W, H); }
   if (slowT > 0 && state === 'play') { ctx.fillStyle = 'rgba(233,162,60,.10)'; ctx.fillRect(0, 0, W, H); blit(SP.bottle, 6, 30); ctx.fillStyle = '#140c10'; ctx.fillRect(22, 36, 42, 5); ctx.fillStyle = '#e9a23c'; ctx.fillRect(23, 37, Math.round(40 * Math.min(1, slowT / 6)), 3); }
   if (state === 'shop') drawShop();
-  if (state === 'pause') { ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(0, 0, W, H); text('PAUSA', W / 2, 140, '#e9b44c', 16, 'center'); text('P ou ENTER continua', W / 2, 170, '#fff', 8, 'center'); text('BACKSPACE: sair da fase', W / 2, 190, '#d9c9a0', 6, 'center'); if (!matchMedia('(pointer: coarse)').matches) text('C: ' + controlsLabel(), W / 2, 204, '#d9c9a0', 6, 'center'); }
+  if (state === 'pause') { ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(0, 0, W, H); text('PAUSA', W / 2, 140, '#e9b44c', 16, 'center'); text('P ou ENTER continua', W / 2, 170, '#fff', 8, 'center'); text('BACKSPACE: sair da fase', W / 2, 190, '#d9c9a0', 6, 'center'); text(touchUI ? joyLabel() + ' (toque para trocar)' : 'C: ' + controlsLabel(), W / 2, 208, '#d9c9a0', 6, 'center'); }
   if (state === 'over') {
     ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.fillRect(0, 0, W, H);
     text('VOCÊ CAIU', W / 2, 110, '#e25a3a', 14, 'center');
@@ -4139,10 +4155,10 @@ function drawTitle() {
   logo('& BALA', 58, 36, '#ff9a5a', '#c02a22');
   text('uma singela homenagem a Gun.Smoke', W / 2, 102, '#ffd890', 6, 'center', '#1e0a10');
   text('desenvolvido por Alison Arantes', W / 2, 114, '#f6e7b8', 6, 'center', '#1e0a10');
-  if (Math.floor(time * 2) % 2 === 0) text(heard ? 'ENTER para começar' : (matchMedia('(pointer: coarse)').matches ? 'TOQUE para ligar o som' : 'ENTER para ligar o som'), W / 2, 247, '#fff', 8, 'center');
+  if (Math.floor(time * 2) % 2 === 0) text(heard ? (touchUI ? 'TOQUE para começar' : 'ENTER para começar') : (matchMedia('(pointer: coarse)').matches ? 'TOQUE para ligar o som' : 'ENTER para ligar o som'), W / 2, 247, '#fff', 8, 'center');
   text('RECORDE $' + hi, W / 2, 261, '#ffd070', 7, 'center');
-  text(padOn ? 'ANALÓGICO move  LB/RB ou X/Y miram  A confirma' : matchMedia('(pointer: coarse)').matches ? 'JOYSTICK move  BOTÕES miram' : controlsLabel() + '  (C troca)', W / 2, 286, '#d9c9a0', 6, 'center');
-  text('o tiro é automático', W / 2, 296, '#d9c9a0', 6, 'center');
+  text(padOn ? 'ANALÓGICO move  LB/RB ou X/Y miram  A confirma' : touchUI ? joyLabel() : controlsLabel() + '  (C troca)', W / 2, 286, '#d9c9a0', 6, 'center');
+  text(touchUI && !padOn ? 'toque aqui para trocar o lado' : 'o tiro é automático', W / 2, 296, '#d9c9a0', 6, 'center');
   text('v' + VERSION, W - 5, 309, '#80684a', 6, 'right');
   if (padOn) text('CONTROLE CONECTADO', W / 2, 6, '#9be29b', 6, 'center');
 }
