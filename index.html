@@ -4097,15 +4097,34 @@ function drawHud() {
   }
 }
 /* ---------- Tela de título: pôr do sol no velho oeste ---------- */
-// o herói de frente, no mesmo traço ilustrado do jogo e com as cores do personagem controlado
-let titleArt = null;
-function titleHero() {
-  const k = 2.3, o = { skin: '#eab08a', coat: HERO.shirt[1], legs: HERO.pants[0], boot: HERO.boot[0], deco: 'vest', c2: HERO.vest[0], lid: 'stetson', lidC: HERO.hat[1], band: HERO.band, gun: 'twin' };
-  return titleArt || (titleArt = art(36 * k, 44 * k, g => {
-    g.scale(k, k); g.translate(0, 3); paintThug(g, o, 0);
-    shape(g, HERO.scarf, p => { p.moveTo(-5.2, -6.8); p.quadraticCurveTo(0, -5, 5.2, -6.8); p.quadraticCurveTo(2.6, -3.6, 0, -.6); p.quadraticCurveTo(-2.6, -3.6, -5.2, -6.8); }, .7); // lenço no pescoço
-  }));
-}
+const gunslinger = sprite([
+  "........kkkkkk........",
+  ".......kkkkkkkk.......",
+  ".......kkkkkkkk.......",
+  ".......rrrrrrrr.......",
+  "..kkkkkkkkkkkkkkkkkk..",
+  "...kkkkkkkkkkkkkkkk...",
+  ".......kkkkkkkk.......",
+  ".......kkkkkkkk.......",
+  "........rrrrrr........",
+  ".....kkkkrrrrkkkk.....",
+  "....kkkkkkrrkkkkkk....",
+  "...kkkkkkkkkkkkkkkk...",
+  "...kkk.kkkkkkkk.kkk...",
+  "..kkk..kkkkkkkk..kkk..",
+  "..kkk..kkkkkkkk..kkk..",
+  "..kk..kkkkggkkkk..kk..",
+  "..kk..gggkkkkggg..kk..",
+  "......gkkkkkkkkg......",
+  ".....kkkkkkkkkkkk.....",
+  ".....kkkkkkkkkkkk.....",
+  "....kkkkkk..kkkkkk....",
+  "....kkkkk....kkkkk....",
+  "....kkkk......kkkk....",
+  "....kkkk......kkkk....",
+  "...kkkkk......kkkkk...",
+  "..kkkkkk......kkkkkk..",
+], { k: '#1a0b12', r: '#8a2420', g: '#c9963a' });
 function ridge(base, amp, step, speed, col, seed) {
   const off = time * speed, first = Math.floor(off / step);
   ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(-step, H);
@@ -4139,7 +4158,7 @@ function drawTitle() {
     ctx.fillRect(x + 2 * s, y - 12 * s, 7 * s, 3 * s); ctx.fillRect(x + 6 * s, y - 20 * s, 3 * s, 10 * s);
   }
   ctx.fillStyle = 'rgba(10,4,8,.4)'; ctx.beginPath(); ctx.ellipse(W / 2, 236, 30, 4, 0, 0, 6.283); ctx.fill();
-  put(titleHero(), W / 2, 236 - 19 * 2.3);
+  ctx.imageSmoothingEnabled = true; ctx.drawImage(smooth(gunslinger), W / 2 - gunslinger.width, 236 - (gunslinger.height - 1) * 2, gunslinger.width * 2, gunslinger.height * 2);
   // bola de feno rolando
   const tx = ((time * 34) % (W + 140)) - 40, ty = 241 - Math.abs(Math.sin(time * 4.2)) * 7;
   ctx.save(); ctx.translate(tx, ty); ctx.rotate(time * 5); ctx.strokeStyle = '#b87a3a'; ctx.lineWidth = .8;
