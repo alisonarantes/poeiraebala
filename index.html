@@ -552,45 +552,22 @@ function musOut() {
   if (!mus.master) { mus.master = actx.createGain(); mus.master.gain.value = .55; mus.master.connect(actx.destination); }
   return mus.master;
 }
-// som no estilo do NES: pulso de 25% e 12,5%, triângulo em 16 degraus e ruído de 1 bit
-function nesWave(kind) {
-  if (!mus.waves) {
-    const make = f => { const re = new Float32Array(48), im = new Float32Array(48); for (let n = 1; n < 48; n++) [re[n], im[n]] = f(n); return actx.createPeriodicWave(re, im); };
-    const pulse = duty => make(n => [2 / (n * Math.PI) * Math.sin(2 * Math.PI * n * duty), 2 / (n * Math.PI) * (1 - Math.cos(2 * Math.PI * n * duty))]);
-    const steps = Array.from({ length: 32 }, (_, i) => ((i < 16 ? 15 - i : i - 16) - 7.5) / 7.5);
-    mus.waves = { square: pulse(.25), sawtooth: pulse(.125), triangle: make(n => { let re = 0, im = 0; steps.forEach((y, i) => { const w = 2 * Math.PI * n * (i + .5) / 32; re += y * Math.cos(w) / 16; im += y * Math.sin(w) / 16; }); return [re, im]; }) };
-  }
-  return mus.waves[kind] || mus.waves.triangle; // o que era senoide vira triângulo, como os bumbos do console
-}
 function tone(f, t, d, type, v, slide = 0) {
   const o = actx.createOscillator(), g = actx.createGain();
-  o.setPeriodicWave(nesWave(type)); o.frequency.setValueAtTime(f, t);
+  o.type = type; o.frequency.setValueAtTime(f, t);
   if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(30, f + slide), t + d);
-  // volume em patamar e corte seco, sem a cauda suave
-  g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(v, t + .004); g.gain.setValueAtTime(v * .7, t + d * .7); g.gain.linearRampToValueAtTime(.0001, t + d);
+  g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(v, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + d);
   o.connect(g); g.connect(musOut()); o.start(t); o.stop(t + d + .02);
 }
 function noise(t, d, v, freq) {
   if (!mus.noiseBuf) {
     const n = actx.sampleRate; mus.noiseBuf = actx.createBuffer(1, n, n);
-    const a = mus.noiseBuf.getChannelData(0), hold = Math.max(1, Math.round(n / 16000));
-    for (let i = 0, r = 1, y = 0; i < n; i++) { if (i % hold === 0) { r = (r >> 1) | (((r ^ (r >> 1)) & 1) << 14); y = r & 1 ? .8 : -.8; } a[i] = y; }
+    const a = mus.noiseBuf.getChannelData(0); for (let i = 0; i < n; i++) a[i] = Math.random() * 2 - 1;
   }
   const src = actx.createBufferSource(), f = actx.createBiquadFilter(), g = actx.createGain();
-  src.buffer = mus.noiseBuf; f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = .8;
+  src.buffer = mus.noiseBuf; f.type = 'bandpass'; f.frequency.value = freq;
   g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + d);
   src.connect(f); f.connect(g); g.connect(musOut()); src.start(t); src.stop(t + d + .02);
-}
-const stepDur = th => 60 / (th.bpm * 1.08) / 4;
-function playStep(th, step, t) {
-  const sd = stepDur(th), s = step % 64; // base e bateria repetem a cada 64 passos
-  const b = th.bass(s);
-  if (b) { mus.root = b; tone(mf(b), t, sd * .9, 'triangle', .16); }
-  else if (s % 4 === 2 && mus.root) tone(mf(mus.root + 12), t, sd * .8, 'triangle', .11); // galope: baixo saltando a oitava
-  const l = (step < 64 ? th.lead : th.leadB)[s];
-  if (l) { const d = sd * l[1] * .9, ty = th.leadType === 'sawtooth' ? 'sawtooth' : 'square'; tone(mf(l[0]), t, d, ty, .06); tone(mf(l[0]), t + sd * 3, Math.min(d, sd * 2), 'sawtooth', .018); }
-  if (mus.root) for (let i = 0; i < 2; i++) tone(mf(mus.root + [12, 19, 24, 19][(s * 2 + i) % 4]), t + sd * i / 2, sd * .45, 'sawtooth', .016); // arpejo no segundo pulso
-  th.drum(s, t);
 }
 function musTick() {
   try {
@@ -600,11 +577,17 @@ function musTick() {
     if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
     if (actx.state === 'suspended') actx.resume();
     const th = THEMES[want];
-    if (want !== mus.theme) { mus.theme = want; mus.step = 0; mus.root = 0; mus.next = actx.currentTime + .08; }
+    if (want !== mus.theme) { mus.theme = want; mus.step = 0; mus.next = actx.currentTime + .08; }
     if (mus.next < actx.currentTime) mus.next = actx.currentTime + .08;
+    const sd = 60 / th.bpm / 4;
     while (mus.next < actx.currentTime + .15) {
-      playStep(th, mus.step, mus.next);
-      mus.next += stepDur(th); mus.step = (mus.step + 1) % 128;
+      const s = mus.step % 64, t = mus.next; // base e bateria repetem a cada 64 passos
+      const b = th.bass(s); if (b) tone(mf(b), t, sd * 1.7, 'triangle', .12);
+      const l = (mus.step < 64 ? th.lead : th.leadB)[s];
+      if (l) { const d = sd * l[1] * .95, ty = th.leadType || 'square', v = th.leadVol || .04; tone(mf(l[0]), t, d, ty, v); tone(mf(l[0]), t + sd * 3, d, ty, v * .38); tone(mf(l[0]), t + sd * 6, d, ty, v * .17); }
+      if (s % 16 === 0 && b) tone(mf(b + 19), t, sd * 15, 'sine', .035);
+      th.drum(s, t);
+      mus.next += sd; mus.step = (mus.step + 1) % 128;
     }
   } catch (e) {}
 }
