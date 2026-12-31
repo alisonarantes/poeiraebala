@@ -3646,7 +3646,7 @@ const CREWS = {
   },
 };
 // na tela eles ficam um pouco menores que o desenho, do tamanho da área de acerto
-const shrink = c => { for (const i of [c, c.f]) { i.lw = 36 * .82; i.lh = 44 * .82; } return c; };
+const shrink = c => { for (const i of [c, c.f]) { i.lw = 36 * .7; i.lh = 44 * .7; } return c; };
 const thugCache = new Map(), thugTurn = { walker: 0, rifle: 0 };
 function thugFrame(e) { // o tipo é sorteado em rodízio na primeira vez que o inimigo é desenhado
   const crew = CREWS[level] || TOWN, list = e.kind === 'rifle' ? crew.r : crew.w;
