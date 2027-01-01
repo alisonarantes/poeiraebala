@@ -2321,7 +2321,7 @@ function paintBat(g, f) {
   mirror(k => { dot(g, '#ffd23a', k * 2.1, -4.2, 1.35); dot(g, '#c92a1e', k * 2.1, -4.1, .6); shape(g, '#fff', poly([k * .6, -1.3, k * 2.2, -1.3, k * 1.4, 1.2]), .3); });
 }
 function drawBat(e) {
-  if (!batFrames) batFrames = [0, 1, 2, 3].map(f => art(40, 30, g => paintBat(g, f)));
+  if (!batFrames) batFrames = [0, 1, 2, 3].map(f => art(40, 30, g => { g.scale(.7, .7); paintBat(g, f); }));
   put(frameOf(batFrames, e.t * 14), e.x, e.y - 2, e.flash > 0);
 }
 function drawTorch(x, y, t) {
@@ -4007,7 +4007,7 @@ function draw() {
   for (const it of items) put(SP[it.kind], it.x, it.y + Math.sin(time * 6) * 1.5);
   if (p.alive) shadow(p.x, p.y + (p.horse ? 17 : 10), p.horse ? 24 : 14);
   if (chief) drawChief(chief);
-  for (const e of enemies) if (e.kind !== 'ghost') shadow(e.x, e.y + (e.kind === 'bat' ? 17 : e.kind === 'wolf' ? 12 : 10), e.kind === 'cart' ? 22 : 14);
+  for (const e of enemies) if (e.kind !== 'ghost') shadow(e.x, e.y + (e.kind === 'bat' ? 17 : e.kind === 'wolf' ? 12 : 10), e.kind === 'cart' ? 22 : e.kind === 'bat' ? 10 : 14);
   if (boss) shadow(boss.x, boss.y + 22, 30);
   for (const e of enemies) {
     if (e.kind === 'bat') { drawBat(e); continue; }
